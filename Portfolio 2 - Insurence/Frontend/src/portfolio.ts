@@ -116,13 +116,9 @@ export function localize(language: Language) {
     period: item.period[language],
     description: item.description[language],
   }));
-  const links = portfolio.settings.demo
-    ? [...demoContactLinks, ...portfolio.contact.links.filter((link) => !link.sample)]
-    : portfolio.contact.links;
-  const contact = {
-    links,
-    channels: footerChannels(links, p.cvUrl, portfolio.contact.showResume, portfolio.settings.demo),
-  };
+  const publicLinks = portfolio.contact.links.filter((link) => !link.sample);
+  const links = portfolio.settings.demo ? [...demoContactLinks, ...publicLinks] : publicLinks;
+  const contact = { channels: footerChannels(links, p.cvUrl, portfolio.contact.showResume) };
   const nav = ([
     ['home', copy.home, true],
     ['about', copy.about, true],
@@ -132,7 +128,7 @@ export function localize(language: Language) {
     ['contact', copy.contact, contact.channels.length > 0],
   ] as const).filter(([, , enabled]) => enabled).map(([id, name]) => ({ id, href: `#${id}`, name }));
 
-  return { copy, p, about, projects, skills, experience, contact, nav, demo: portfolio.settings.demo };
+  return { copy, p, about, projects, skills, experience, contact, nav };
 
   function getImage(entry: z.infer<typeof image> | undefined) {
     return entry && { src: entry.src, alt: entry.alt[language] };

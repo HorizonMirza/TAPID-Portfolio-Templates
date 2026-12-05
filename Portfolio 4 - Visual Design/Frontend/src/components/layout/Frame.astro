@@ -82,10 +82,9 @@ const customColors = Object.entries(settings.accent ?? {}).map(([mode, color]) =
               !('IntersectionObserver' in window) || typeof Element.prototype.animate !== 'function') return;
 
           const targets = document.querySelectorAll(`
-            #about .about-stage:not([data-layout="spread"]) .about-intro,
-            #about .about-stage[data-layout="spread"] :is(.about-heading, .about-summary),
+            #about .about-intro,
             #about .about-fact,
-            #projects :is(.project-preview-title, .project-preview-tabs, [data-project-card], .project-preview-accordion > details),
+            #projects :is(.project-preview-title, .project-preview-tabs, [data-project-card]),
             #skills :is(.skill-stage-head, .skill-list > li),
             #experience :is(.experience-stage-heading, .experience-entry, .experience-accordion > details),
             .contact-footer :is(.contact-footer-heading, .footer-channels > li, .contact-footer-signoff)
@@ -337,8 +336,6 @@ const customColors = Object.entries(settings.accent ?? {}).map(([mode, color]) =
         const sectionFor = (hash) => hash && document.getElementById(hash.slice(1));
         const barBottom = () => document.querySelector('.tapbar')?.getBoundingClientRect().bottom ?? 0;
         const pages = new Map();
-        let offlinePage;
-        let initialLanguage;
         let pending;
 
         function readPage(source) {
@@ -367,15 +364,9 @@ const customColors = Object.entries(settings.accent ?? {}).map(([mode, color]) =
         async function readLanguage(target, language, signal) {
           if (pages.has(language)) return pages.get(language);
 
-          let html;
-          if (offlinePage?.language === language) {
-            html = offlinePage.html;
-          } else {
-            const response = await fetch(target, { mode: 'same-origin', signal });
-            if (!response.ok) throw new Error('Could not load language');
-            html = await response.text();
-          }
-          const source = new DOMParser().parseFromString(html, 'text/html');
+          const response = await fetch(target, { mode: 'same-origin', signal });
+          if (!response.ok) throw new Error('Could not load language');
+          const source = new DOMParser().parseFromString(await response.text(), 'text/html');
           if (source.documentElement.lang !== language || !source.querySelector('.tapbar') || !source.querySelector('#main')) {
             throw new Error('Unexpected language page');
           }
@@ -421,11 +412,7 @@ const customColors = Object.entries(settings.accent ?? {}).map(([mode, color]) =
             const position = fromHistory
               ? { hash: target.hash || '#' + firstSection, offset: 0, y: 0 }
               : rememberReadingPosition();
-            const address = offlinePage ? new URL(location.href) : new URL(target);
-            if (offlinePage) {
-              address.search = target.search;
-              address.searchParams.set('lang', language);
-            }
+            const address = new URL(target);
             if (!fromHistory) address.hash = position.hash === '#home' && position.y === 0 && !location.hash ? '' : position.hash;
 
             const update = () => {
@@ -476,23 +463,13 @@ const customColors = Object.entries(settings.accent ?? {}).map(([mode, color]) =
 
         function languageFromAddress() {
           const url = new URL(location.href);
-          if (offlinePage) {
-            const language = url.searchParams.get('lang') || initialLanguage;
-            return language === 'id' || language === 'en' ? language : initialLanguage;
-          }
           return [...document.querySelectorAll('link[rel="alternate"][hreflang]')]
             .find((link) => new URL(link.href).pathname === url.pathname)?.hreflang;
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-          initialLanguage = root.lang;
+          const initialLanguage = root.lang;
           pages.set(initialLanguage, readPage(document));
-          const source = document.getElementById('offline-portfolio-language');
-          if (source) {
-            offlinePage = JSON.parse(source.textContent);
-            const mode = new URLSearchParams(location.search).get('mode');
-            if (mode === 'light' || mode === 'dark') chosen = mode;
-          }
           initializePage();
           const language = languageFromAddress();
           if (language && language !== initialLanguage) {

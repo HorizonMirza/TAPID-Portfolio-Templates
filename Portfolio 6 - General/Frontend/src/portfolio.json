@@ -250,42 +250,7 @@
     }
   ],
   "contact": {
-    "links": [
-      {
-        "label": "WhatsApp",
-        "href": "https://www.whatsapp.com/",
-        "kind": "whatsapp",
-        "detail": "+62 812 0000 0000",
-        "sample": true
-      },
-      {
-        "label": "kirana.dewi@example.com",
-        "href": "mailto:kirana.dewi@example.com",
-        "kind": "email",
-        "sample": true
-      },
-      {
-        "label": "LinkedIn",
-        "href": "https://www.linkedin.com/",
-        "kind": "linkedin",
-        "detail": "Kirana Dewi",
-        "sample": true
-      },
-      {
-        "label": "GitHub",
-        "href": "https://github.com/",
-        "kind": "github",
-        "detail": "kiranadewi",
-        "sample": true
-      },
-      {
-        "label": "Instagram",
-        "href": "https://www.instagram.com/",
-        "kind": "instagram",
-        "detail": "@kiranadewi",
-        "sample": true
-      }
-    ]
+    "links": []
   },
   "settings": {
     "demo": true,

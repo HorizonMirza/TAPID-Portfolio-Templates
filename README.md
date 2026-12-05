@@ -16,6 +16,19 @@ Six Portfolio Templates for TAP.ID.
 | --- | --- |
 | [![Finance template with Rania Hartono](.github/assets/finance.jpg)](Portfolio%205%20-%20Finance/README.md) | [![General template with Kirana Dewi](.github/assets/general.jpg)](Portfolio%206%20-%20General/README.md) |
 
+## Repository Structure
+
+Each `Portfolio N - …` folder contains an independently deployable Astro site and its documentation.
+
+| Path | Purpose |
+| --- | --- |
+| `Frontend/src/portfolio.json` | Profile, project, contact, and theme settings |
+| `Frontend/src/pages/` | English and Indonesian routes and the 404 page |
+| `Frontend/src/components/` and `Frontend/src/styles/` | Layout, sections, and appearance |
+| `Frontend/public/` | Photos, project images, brand icons, and fonts |
+| `Documentation/` | Client setup guide and Word manual |
+| `.github/pages/` | Gallery source and the build that verifies GitHub Pages links |
+
 ## Client Setup
 
 1. Copy the chosen theme and edit `Frontend/src/portfolio.json` with the public content approved by the client. Set `settings.demo` to `false`.

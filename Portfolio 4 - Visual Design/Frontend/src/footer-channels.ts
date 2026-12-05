@@ -6,7 +6,6 @@ interface ContactLink {
   href: string;
   kind?: ContactKind;
   detail?: string;
-  sample?: boolean;
 }
 
 export interface FooterChannel {
@@ -14,8 +13,6 @@ export interface FooterChannel {
   label: string;
   detail?: string;
   href: string;
-  enabled?: boolean;
-  sample?: boolean;
 }
 
 const platformLabels = {
@@ -37,9 +34,9 @@ const platformDomains = {
 } as const;
 
 export function footerChannels(
-  links: ContactLink[], cvUrl: string | null | undefined, showResume: boolean, demo: boolean,
+  links: ContactLink[], cvUrl: string | undefined, showResume: boolean,
 ): FooterChannel[] {
-  const channels = links.filter((link) => demo || !link.sample).map((link): FooterChannel => {
+  const channels = links.map((link): FooterChannel => {
     const address = new URL(link.href);
     const hostname = address.hostname.toLowerCase();
     const platform = Object.entries(platformDomains).find(([name]) => hostname === name || hostname.endsWith('.' + name));
@@ -54,11 +51,10 @@ export function footerChannels(
       ? address.pathname
       : formattedPhone ?? (label !== link.label ? link.label : undefined));
 
-    return { kind, label, detail, href: link.href, sample: link.sample };
+    return { kind, label, detail, href: link.href };
   });
-  const resumeUrl = cvUrl ?? (demo ? 'https://drive.google.com/' : undefined);
-  if (showResume && resumeUrl) {
-    channels.push({ kind: 'resume', label: 'Resume CV', detail: 'Google Drive', href: resumeUrl, sample: !cvUrl });
+  if (showResume && cvUrl) {
+    channels.push({ kind: 'resume', label: 'Resume CV', detail: 'Google Drive', href: cvUrl });
   }
   return channels;
 }

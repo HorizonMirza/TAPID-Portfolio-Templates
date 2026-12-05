@@ -3,13 +3,6 @@
 }
 
 /* Keep the loading placeholder within the image's reserved space. */
-.project-detail-media {
-  position: relative;
-  margin: 0 0 .75rem;
-}
-
-.project-preview-detail .project-detail-media img { display: block; margin: 0; }
-.project-detail-media[data-skeleton] { min-block-size: clamp(9rem, 22vw, 17rem); }
 
 [data-loading-media][data-skeleton]::after,
 .controls .language[aria-busy="true"]::after {

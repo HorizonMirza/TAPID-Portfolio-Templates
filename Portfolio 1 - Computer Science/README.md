@@ -1,4 +1,4 @@
-# Technology Portfolio Template
+# Computer Science Portfolio Template
 
 A blue template for developers, engineers, and other technology professionals.
 

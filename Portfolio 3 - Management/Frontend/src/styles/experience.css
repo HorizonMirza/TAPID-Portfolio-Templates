@@ -14,7 +14,6 @@
   border-block-end: 0;
 }
 .experience-demos [hidden] { display: none !important; }
-.experience-demos #experience-picker-title { font: 750 clamp(1.08rem, 2vw, 1.42rem)/1.18 var(--body); letter-spacing: -.02em; }
 
 .experience-stage { padding-block: var(--section-space); }
 .experience-stage-heading {
@@ -26,8 +25,7 @@
   margin-block-end: clamp(1rem, 2.5vw, 1.9rem);
 }
 .experience-demos :is(#experience-preview-title, #experience-title) { font: 730 var(--section-heading-size)/1.06 var(--record-type); letter-spacing: -.045em; }
-.experience-content, .experience-records, .experience-entry { min-inline-size: 0; }
-.experience-records { display: grid; gap: var(--record-gap); }
+.experience-content, .experience-entry { min-inline-size: 0; }
 .experience-entry {
   padding: var(--record-pad);
   color: var(--ink);
@@ -91,8 +89,6 @@
   to { grid-template-rows: 1fr; opacity: 1; }
 }
 @media (max-width: 37rem) {
-  :is([data-layout="resume"],[data-layout="dossier"],[data-layout="organization"],[data-layout="ledger"]) .experience-entry { display: block; }
-  :is([data-layout="spread"],[data-layout="folio"],[data-layout="compare"]) .experience-records { grid-template-columns: minmax(0,1fr); }
   .experience-accordion summary { grid-template-columns: minmax(0,1fr) 1rem; }
   .experience-accordion summary strong { grid-column: 1; }
   .experience-accordion summary::after { grid-area: 1 / 2 / span 2 / 3; }

@@ -15,7 +15,6 @@
   border-block-start: 1px solid var(--line);
 }
 .contact-footer:is([data-theme="general"], [data-theme="finance"]) { --footer-title-font: var(--serif, var(--body)); }
-.contact-footer [hidden] { display: none !important; }
 .contact-footer .contact-footer-heading { margin-block-end: 1rem; }
 .contact-footer #contact-footer-title {
   font: 750 clamp(1.25rem, 2.4vw, 1.75rem)/1.08 var(--footer-title-font);

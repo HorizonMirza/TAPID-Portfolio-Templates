@@ -1,4 +1,4 @@
-# Visual Communication Design Portfolio Template
+# Visual Design Portfolio Template
 
 A red template for visual communication designers and creative work.
 

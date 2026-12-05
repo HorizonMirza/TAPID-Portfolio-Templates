@@ -31,13 +31,11 @@ const logos = {
         <h2 id="contact-footer-title">{english ? 'Get in touch' : 'Hubungi saya'}</h2>
       </div>
       <ul class="footer-channels">
-        {channels.map(({ kind, label, detail, href, enabled = true, sample }) => {
-          const example = Boolean(sample);
-          const Card = example ? 'div' : 'a';
-          const external = !example && href.startsWith('https:');
+        {channels.map(({ kind, label, detail, href }) => {
+          const external = href.startsWith('https:');
           return (
-          <li data-footer-channel={kind} hidden={!enabled}>
-            <Card class="footer-channel" data-sample={example ? '' : undefined} href={example ? undefined : href}
+          <li data-footer-channel={kind}>
+            <a class="footer-channel" href={href}
                   target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
               <span class="footer-channel-icon" aria-hidden="true">
                 {kind === 'email' || kind === 'website' ? (
@@ -58,8 +56,8 @@ const logos = {
                 <strong>{label}</strong>
                 {detail && <span>{detail}</span>}
               </span>
-              {!example && <span class="footer-channel-arrow" aria-hidden="true">↗</span>}
-            </Card>
+              <span class="footer-channel-arrow" aria-hidden="true">↗</span>
+            </a>
           </li>
           );
         })}
