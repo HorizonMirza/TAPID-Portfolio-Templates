@@ -42,7 +42,7 @@ const heroImage = projects.find((project) => project.image)?.image;
         </div>
       </section>
     )}
-    {<AboutSection language={language} />}
+    <AboutSection language={language} />
     {projects.length > 0 && <ProjectSection language={language} />}
     {skills.length > 0 && <SkillSection language={language} />}
     {experience.length > 0 && <ExperienceSection language={language} />}

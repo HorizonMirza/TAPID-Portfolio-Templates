@@ -1,0 +1,11 @@
+---
+import PortfolioPage from '../components/PortfolioPage.astro';
+
+export function getStaticPaths() {
+  // Keep /en/ available for previously shared English links.
+  return [undefined, 'id', 'en'].map((locale) => ({ params: { locale } }));
+}
+
+const language = Astro.params.locale === 'id' ? 'id' : 'en';
+---
+<PortfolioPage language={language} />

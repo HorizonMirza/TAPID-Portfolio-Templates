@@ -32,7 +32,7 @@ const { copy, p, projects, skills, experience, contact } = localize(language);
         <div class="ops-graphic" aria-hidden="true"><i></i><i></i><i></i></div>
       </section>
     )}
-    {<AboutSection language={language} />}
+    <AboutSection language={language} />
     {projects.length > 0 && <ProjectSection language={language} />}
     {skills.length > 0 && <SkillSection language={language} />}
     {experience.length > 0 && <ExperienceSection language={language} />}

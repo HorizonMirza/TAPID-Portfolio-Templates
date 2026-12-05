@@ -229,42 +229,7 @@
     }
   ],
   "contact": {
-    "links": [
-      {
-        "label": "WhatsApp",
-        "href": "https://www.whatsapp.com/",
-        "kind": "whatsapp",
-        "detail": "+62 812 0000 0000",
-        "sample": true
-      },
-      {
-        "label": "rania.hartono@example.com",
-        "href": "mailto:rania.hartono@example.com",
-        "kind": "email",
-        "sample": true
-      },
-      {
-        "label": "LinkedIn",
-        "href": "https://www.linkedin.com/",
-        "kind": "linkedin",
-        "detail": "Rania Hartono",
-        "sample": true
-      },
-      {
-        "label": "GitHub",
-        "href": "https://github.com/",
-        "kind": "github",
-        "detail": "raniahartono",
-        "sample": true
-      },
-      {
-        "label": "Instagram",
-        "href": "https://www.instagram.com/",
-        "kind": "instagram",
-        "detail": "@raniahartono",
-        "sample": true
-      }
-    ]
+    "links": []
   },
   "settings": { "demo": true, "defaultMode": "light" }
 }

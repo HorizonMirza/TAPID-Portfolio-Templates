@@ -18,7 +18,6 @@
   border-block-end: 0;
 }
 .skill-previews [hidden] { display: none !important; }
-.skill-previews #skill-picker-title { font: 750 clamp(1.05rem, 2vw, 1.42rem)/1.2 var(--body); letter-spacing: -.02em; }
 
 .skill-stage { padding-block: var(--section-space); }
 .skill-stage-head {

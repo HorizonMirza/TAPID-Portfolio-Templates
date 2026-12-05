@@ -1,4 +1,4 @@
-# Insurance Portfolio Template
+# Insurence Portfolio Template
 
 A green template for insurance, claims, and risk professionals.
 

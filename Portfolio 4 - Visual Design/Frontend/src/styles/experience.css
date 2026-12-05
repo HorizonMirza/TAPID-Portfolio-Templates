@@ -14,7 +14,6 @@
   border-block-end: 0;
 }
 .experience-demos [hidden] { display: none !important; }
-.experience-demos #experience-picker-title { font: 750 clamp(1.08rem, 2vw, 1.42rem)/1.18 var(--body); letter-spacing: -.02em; }
 
 .experience-stage { padding-block: var(--section-space); }
 .experience-stage-heading {
@@ -60,32 +59,9 @@
 [data-layout="organization"] .experience-entry :is(h3,.experience-description) { grid-column: 2; }
 [data-layout="organization"] .experience-entry h3 { grid-row: 1; margin-block-end: .7rem; font-size: clamp(1.15rem,1.85vw,1.75rem); }
 [data-layout="organization"] .experience-description { grid-row: 2 / span 2; }
-
-.experience-accordion { border-block-start: 1px solid var(--line); }
-.experience-accordion details { border-block-end: 1px solid var(--line); background: var(--surface); }
-.experience-accordion details[open] { background: var(--record-tint); }
-.experience-accordion summary {
-  display: grid;
-  grid-template-columns: minmax(0,.27fr) minmax(0,.73fr) 1.1rem;
-  gap: .5rem 1rem;
-  align-items: center;
-  min-block-size: 3.4rem;
-  padding: .7rem var(--record-pad);
-  list-style: none;
-}
-.experience-accordion summary::-webkit-details-marker { display: none; }
-.experience-accordion summary strong { font: 730 clamp(1.16rem, 2.1vw, 1.88rem)/1.12 var(--record-type); }
-.experience-accordion summary::after { content: '+'; font-size: 1.3rem; }
-.experience-accordion details[open] summary::after { content: '−'; }
-.experience-accordion .experience-period { margin: 0; }
-.experience-accordion-content { padding: .1rem var(--record-pad) var(--record-pad); }
 @media (max-width: 37rem) {
   :is([data-layout="resume"],[data-layout="dossier"],[data-layout="organization"],[data-layout="ledger"]) .experience-entry { display: block; }
   [data-layout="organization"] .experience-org { margin-block: .45rem .55rem; }
-  :is([data-layout="spread"],[data-layout="folio"],[data-layout="compare"]) .experience-records { grid-template-columns: minmax(0,1fr); }
-  .experience-accordion summary { grid-template-columns: minmax(0,1fr) 1rem; }
-  .experience-accordion summary strong { grid-column: 1; }
-  .experience-accordion summary::after { grid-area: 1 / 2 / span 2 / 3; }
 }
 
 .experience-demos { --record-radius: 0; }

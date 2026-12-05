@@ -1,4 +1,4 @@
-# Visual Communication Design
+# Visual Design
 
 - Edit client content in `Frontend/src/portfolio.json`. Keep both `id` and `en` for bilingual text.
 - Follow the schema in `Frontend/src/portfolio.ts`. Run `npm run check` and `npm run build` from `Frontend`.

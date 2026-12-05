@@ -6,14 +6,6 @@
   --tapbar-border: var(--line);
   --tapbar-border-width: 1px;
 }
-.tapbar[data-skin="line"], .tapbar[data-skin="line"] + .mobile-nav {
-  --tapbar-border: var(--ink);
-  --tapbar-border-width: 2px;
-}
-.tapbar[data-skin="tint"], .tapbar[data-skin="tint"] + .mobile-nav { --tapbar-background: var(--subtle); }
-.tapbar[data-skin="glass"], .tapbar[data-skin="glass"] + .mobile-nav {
-  --tapbar-background: linear-gradient(110deg, var(--surface) 32%, color-mix(in srgb, var(--button) 13%, var(--surface)));
-}
 
 .tapbar {
   position: sticky;
@@ -188,10 +180,7 @@
   .tapbar nav a:focus-visible > .tapbar-label { translate: 0 -2px; }
 
   .tapbar-inner { animation-duration: 300ms; animation-timing-function: cubic-bezier(.22,.72,.22,1); }
-  .tapbar-inner[data-motion="glide"] { animation-name: topbar-glide; }
   .tapbar-inner[data-motion="snap"] { animation-name: topbar-snap; }
-  .tapbar-inner[data-motion="rise"] { animation-name: topbar-rise; }
-  .tapbar-inner[data-motion="stretch"] { animation-name: topbar-stretch; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .tapbar nav a:hover > .tapbar-label { translate: 0 -2px; }
