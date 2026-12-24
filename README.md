@@ -4,9 +4,9 @@ Six Portfolio Templates for TAP.ID.
 
 ## Portfolio Templates
 
-| [Computer Science](https://horizonmirza.github.io/TAPID-Portfolio-Templates/teknologi/) | [Insurence](https://horizonmirza.github.io/TAPID-Portfolio-Templates/asuransi/) |
+| [Computer Science](https://horizonmirza.github.io/TAPID-Portfolio-Templates/teknologi/) | [Insurance](https://horizonmirza.github.io/TAPID-Portfolio-Templates/asuransi/) |
 | --- | --- |
-| [![Computer Science template with Arga Pradana](.github/assets/technology.jpg)](Portfolio%201%20-%20Computer%20Science/README.md) | [![Insurence template with Alya Wicaksana](.github/assets/insurance.jpg)](Portfolio%202%20-%20Insurence/README.md) |
+| [![Computer Science template with Arga Pradana](.github/assets/technology.jpg)](Portfolio%201%20-%20Computer%20Science/README.md) | [![Insurance template with Alya Wicaksana](.github/assets/insurance.jpg)](Portfolio%202%20-%20Insurance/README.md) |
 
 | [Management](https://horizonmirza.github.io/TAPID-Portfolio-Templates/management/) | [Visual Design](https://horizonmirza.github.io/TAPID-Portfolio-Templates/dkv/) |
 | --- | --- |
