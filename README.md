@@ -18,22 +18,12 @@ Six Portfolio Templates for TAP.ID.
 
 ## Repository Structure
 
-Each `Portfolio N - …` folder contains an independently deployable Astro site and its documentation.
-
 | Path | Purpose |
 | --- | --- |
 | `Frontend/src/portfolio.json` | Profile, project, contact, and theme settings |
 | `Frontend/src/pages/` | English and Indonesian routes and the 404 page |
 | `Frontend/src/components/` and `Frontend/src/styles/` | Layout, sections, and appearance |
+| `Frontend/src/scripts/` | Color mode, navigation, language switch, and animations |
 | `Frontend/public/` | Photos, project images, brand icons, and fonts |
 | `Documentation/` | Client setup guide and Word manual |
 | `.github/pages/` | Gallery source and the build that verifies GitHub Pages links |
-
-## Client Setup
-
-1. Copy the chosen theme and edit `Frontend/src/portfolio.json` with the public content approved by the client. Set `settings.demo` to `false`.
-2. Deploy with the **Astro** preset in Vercel. Set **Root Directory** to the theme’s `Frontend` folder and **Output Directory** to `dist`.
-3. Set `TAPID_SITE_URL` to the public HTTPS URL if the client uses a preferred domain. Vercel's production URL is used by default when system environment variables are enabled.
-4. Check both languages, the custom 404 page, and all public contact links. Add the published site to the client’s Linktree.
-
-Each template includes a guide to customizing, building, and deploying the site.
