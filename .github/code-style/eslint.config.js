@@ -8,6 +8,8 @@ export default ts.config(
   js.configs.recommended,
   ts.configs.recommended,
   astro.configs.recommended,
+  // Paket ada di folder ini, jadi parser TypeScript untuk file Astro ditunjuk langsung.
+  { files: ['**/*.astro'], languageOptions: { parserOptions: { parser: ts.parser } } },
   {
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
     // Penyimpanan browser boleh diblokir. Halaman tetap berjalan tanpa preferensi yang tersimpan.

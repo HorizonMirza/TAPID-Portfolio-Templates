@@ -12,7 +12,7 @@ Daftar semua dokumen di repository ini. Mulai dari baris yang sesuai dengan kebu
 | [DEPLOYMENT.md](DEPLOYMENT.md)       | GitHub Pages, Vercel, dan cara kembali ke versi lama        | Pengembang              |
 | [WORKFLOW.md](WORKFLOW.md)           | Cara mengubah, memeriksa, commit, dan merilis               | Pengembang              |
 
-Aturan untuk agen AI ada di [AGENTS.md](../AGENTS.md). Riwayat versi ada di [CHANGELOG.md](../CHANGELOG.md).
+Aturan untuk agen AI ada di [AGENTS.md](../AGENTS.md). Riwayat versi ada di [CHANGELOG.md](CHANGELOG.md).
 
 ## Manual book
 

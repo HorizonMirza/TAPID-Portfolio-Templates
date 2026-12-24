@@ -20,6 +20,7 @@ Enam situs statis yang berdiri sendiri, ditambah satu galeri. Semuanya memakai A
 │           └── styles/        Satu file CSS untuk setiap bagian
 ├── Documentation/             Dokumen seluruh repository
 └── .github/
+    ├── code-style/            Pengaturan Prettier dan ESLint
     ├── pages/                 Sumber galeri dan skrip build
     └── workflows/             Pemeriksaan, penerbitan, dan audit keamanan
 ```

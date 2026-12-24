@@ -30,7 +30,7 @@ Six Portfolio Templates for TAP.ID.
 | [Architecture](Documentation/ARCHITECTURE.md)       | Code structure and data flow                        |
 | [Deployment](Documentation/DEPLOYMENT.md)           | GitHub Pages, Vercel, and rollback                  |
 | [Workflow](Documentation/WORKFLOW.md)               | Changing, checking, committing, and releasing       |
-| [Changelog](CHANGELOG.md)                           | Version history                                     |
+| [Changelog](Documentation/CHANGELOG.md)             | Version history                                     |
 
 ## Repository Structure
 
@@ -39,6 +39,7 @@ Six Portfolio Templates for TAP.ID.
 | `Portfolio 1–6/Frontend/`      | A standalone Astro site for each theme                        |
 | `Portfolio 1–6/Documentation/` | The Word and PDF manual for each theme                        |
 | `Documentation/`               | Guides for the whole repository                               |
+| `.github/code-style/`          | Prettier and ESLint settings                                  |
 | `.github/pages/`               | Gallery source and the build that verifies GitHub Pages links |
 | `.github/workflows/`           | Checks, publishing, and the weekly security audit             |
 

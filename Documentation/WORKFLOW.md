@@ -5,7 +5,7 @@
 Pakai Node.js 24 LTS dan Python 3. Dari folder utama:
 
 ```sh
-npm ci
+npm ci --prefix .github/code-style
 python3 .github/pages/build.py _site
 ```
 
@@ -19,18 +19,26 @@ Untuk melihat satu tema, buka folder `Frontend` miliknya lalu jalankan `npm run 
 2. Ubah file yang perlu saja.
 3. Bila mengubah file bersama, salin ke keenam tema.
 4. Bila mengubah tampilan, perbarui gambar di manual Word lalu ekspor ulang PDF-nya.
-5. Catat perubahan di [CHANGELOG.md](../CHANGELOG.md) bila terlihat oleh pengguna.
+5. Catat perubahan di [CHANGELOG.md](CHANGELOG.md) bila terlihat oleh pengguna.
 
 ## Memeriksa
 
-| Yang diubah               | Perintah minimum                                         |
-| ------------------------- | -------------------------------------------------------- |
-| Dokumen                   | `npm run format:check`                                   |
-| `portfolio.json`          | `npm run check` dan `npm run build` di `Frontend`        |
-| CSS, komponen, atau skrip | `npm run format:check`, `npm run lint`, dan build galeri |
-| Galeri atau skrip build   | `npm run format:check`, `npm run lint`, dan build galeri |
+| Yang diubah               | Perintah minimum                                  |
+| ------------------------- | ------------------------------------------------- |
+| Dokumen                   | Format                                            |
+| `portfolio.json`          | `npm run check` dan `npm run build` di `Frontend` |
+| CSS, komponen, atau skrip | Format, lint, dan build galeri                    |
+| Galeri atau skrip build   | Format, lint, dan build galeri                    |
 
-`npm run format` merapikan format otomatis. Build galeri adalah perintah `build.py` di bagian Persiapan.
+Perintah format dan lint, dijalankan dari folder utama:
+
+```sh
+npm run format --prefix .github/code-style
+npm run format:check --prefix .github/code-style
+npm run lint --prefix .github/code-style
+```
+
+`format` merapikan otomatis, `format:check` hanya memeriksa. Build galeri adalah perintah `build.py` di bagian Persiapan.
 
 Setelah mengubah tampilan atau skrip, periksa sendiri di browser: ukuran HP, tablet, dan laptop, mode terang dan gelap, `/` dan `/id/`, menu, serta pratinjau gambar.
 
@@ -65,5 +73,5 @@ Pakai [Semantic Versioning](https://semver.org/lang/id/).
 | Perbaikan                                            | Jarak kartu dibetulkan | Patch, `1.0.1` |
 
 1. Pindahkan isi **Belum dirilis** di `CHANGELOG.md` ke versi baru.
-2. Samakan `version` di `package.json` utama.
+2. Samakan `version` di `.github/code-style/package.json`.
 3. Setelah workflow di `main` berhasil, buat tag `vX.Y.Z` dan rilis di GitHub.

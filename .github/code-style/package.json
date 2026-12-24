@@ -1,0 +1,25 @@
+{
+  "name": "tapid-code-style",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "format": "cd ../.. && node .github/code-style/node_modules/prettier/bin/prettier.cjs --config .github/code-style/prettier.config.js --ignore-path .github/code-style/.prettierignore --write .",
+    "format:check": "cd ../.. && node .github/code-style/node_modules/prettier/bin/prettier.cjs --config .github/code-style/prettier.config.js --ignore-path .github/code-style/.prettierignore --check .",
+    "lint": "cd ../.. && node .github/code-style/node_modules/eslint/bin/eslint.js --config .github/code-style/eslint.config.js . --max-warnings 0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
+  }
+}

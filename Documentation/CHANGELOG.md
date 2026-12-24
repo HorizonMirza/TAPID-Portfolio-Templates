@@ -7,6 +7,11 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 ### Dihapus
 
 - Folder `Tests` dan tes browser otomatis.
+- `SECURITY.md`.
+
+### Diubah
+
+- Pengaturan Prettier dan ESLint dipindahkan ke `.github/code-style/`.
 
 ## 1.0.0 - 2026-12-24
 

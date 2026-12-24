@@ -25,7 +25,7 @@ jobs:
       - name: Audit every lockfile
         run: |
           failed=0
-          for folder in . "Portfolio "*/Frontend; do
+          for folder in .github/code-style "Portfolio "*/Frontend; do
             echo "::group::$folder"
             (cd "$folder" && npm audit --audit-level=moderate) || failed=1
             echo "::endgroup::"
