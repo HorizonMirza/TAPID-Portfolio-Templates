@@ -23,6 +23,8 @@ button { font: inherit; }
 a { color: inherit; text-underline-offset: .2em; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { line-height: 1.08; }
+h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 h1, h2, h3, p, a { overflow-wrap: anywhere; }
 img { display: block; max-width: 100%; }
 ol, ul { list-style: none; margin: 0; padding: 0; }

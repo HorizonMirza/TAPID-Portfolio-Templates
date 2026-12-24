@@ -98,10 +98,9 @@
 .project-preview-graphic[data-graphic="2"] span { transform: translateX(12%) scale(.82); }
 
 [data-layout="tabs"] .project-preview-showcase { display: grid; grid-template-columns: minmax(0, .31fr) minmax(0, .69fr); gap: var(--project-gap); }
-.project-preview-tabs { display: grid; align-content: start; gap: .45rem; }
+.project-preview-tabs { display: grid; grid-auto-rows: minmax(min-content, 1fr); gap: .45rem; }
 .project-preview-tabs button { padding: .7rem .8rem; text-align: start; font-weight: 730; overflow-wrap: anywhere; }
 [data-layout="tabs"] .project-preview-items { grid-template-columns: minmax(0, 1fr); }
-[data-layout="tabs"] .project-preview-art { aspect-ratio: 3 / 1; }
 @media (max-width: 49rem) {
   .project-preview-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   [data-layout="tabs"] .project-preview-showcase { grid-template-columns: minmax(0, 1fr); }
