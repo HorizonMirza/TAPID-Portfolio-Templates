@@ -47,5 +47,5 @@ const heroImage = projects.find((project) => project.image)?.image;
     {skills.length > 0 && <SkillSection language={language} />}
     {experience.length > 0 && <ExperienceSection language={language} />}
   </main>
-  <ContactFooter language={language} name={p.name} theme="dkv" channels={contact.channels} layout="cards" />
+  <ContactFooter language={language} name={p.name} channels={contact.channels} />
 </Frame>

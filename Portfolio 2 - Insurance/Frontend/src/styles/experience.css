@@ -1,80 +1,28 @@
-.experience-demos {
-  --record-type: var(--body);
-  --record-radius: .45rem;
-  --record-gap: clamp(.85rem, 2vw, 1.65rem);
-  --record-pad: clamp(1rem, 2.3vw, 1.9rem);
-  --record-accent: var(--focus);
-  background: var(--bg);
-  border-block-end: 1px solid var(--line);
-}
-#experience.experience-demos { padding-block: 0; border-block-start: 0; scroll-margin-block-start: 0; }
-#experience.experience-demos {
-  border-block-start: var(--record-start-border, 1px solid var(--line));
-  border-block-end: 0;
-}
-.experience-demos [hidden] { display: none !important; }
-
+#experience.experience-demos { scroll-margin-block-start: 0; padding-block: 0; border-block-start: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 66%, var(--subtle)); }
 .experience-stage { padding-block: var(--section-space); }
-.experience-stage-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: .75rem;
-  margin-block-end: clamp(1rem, 2.5vw, 1.9rem);
-}
-.experience-demos #experience-title { font: 730 var(--section-heading-size)/1.06 var(--record-type); letter-spacing: -.045em; }
+.experience-stage-heading { margin-block-end: var(--heading-space); }
+.experience-demos #experience-title { font: 720 var(--section-heading-size)/1 var(--body); letter-spacing: -.05em; }
 .experience-content, .experience-records, .experience-entry { min-inline-size: 0; }
-.experience-records { display: grid; gap: var(--record-gap); }
+.experience-entry { overflow-wrap: anywhere; }
+.experience-entry h3 { font: 720 clamp(1.5rem, 2.3vw, 2.4rem)/1.08 var(--body); letter-spacing: -.05em; }
+.experience-period { color: var(--muted); font-size: clamp(1rem, 1.2vw, 1.15rem); font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.experience-org { font-weight: 700; }
+.experience-description { max-inline-size: 60ch; color: var(--muted); }
+
+.experience-records { display: grid; gap: clamp(.75rem, 1.4vw, 1.25rem); }
 .experience-entry {
-  padding: var(--record-pad);
-  color: var(--ink);
-  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.4vw, 2.5rem);
   border: 1px solid var(--line);
-  border-radius: var(--record-radius);
-  overflow-wrap: anywhere;
+  border-radius: 1.6rem .5rem 1.6rem .5rem;
+  background: var(--surface);
 }
-.experience-entry h3 {
-  font: 730 clamp(1.3rem, 2.55vw, 2.55rem)/1.1 var(--record-type);
-  letter-spacing: -.035em;
-}
-.experience-period { color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.22rem); font-weight: 750; line-height: 1.3; font-variant-numeric: tabular-nums; margin-block-end: .55rem; }
-.experience-org { font-weight: 730; margin-block: .42rem .65rem; }
-.experience-description { color: var(--muted); max-width: 66ch; line-height: 1.6; }
-
-[data-layout="feature"] .experience-entry:first-child { padding: clamp(1.4rem, 4vw, 3.25rem); background: var(--button); color: var(--button-ink); border-color: var(--button); }
-[data-layout="feature"] .experience-entry:first-child :is(.experience-period, .experience-description) { color: inherit; }
-[data-layout="feature"] .experience-entry:first-child h3 { font-size: clamp(1.65rem, 4vw, 3.85rem); }
-[data-layout="feature"] .experience-entry:not(:first-child) { border-inline-start: .26rem solid var(--record-accent); }
-
-.experience-demos { --record-radius: 1.15rem .45rem 1.15rem .45rem; }
-.experience-stage { background: color-mix(in srgb, var(--surface) 66%, var(--subtle)); }
-.experience-org { color: var(--record-accent); }
-[data-layout="feature"] .experience-entry:first-child .experience-org { color: inherit; }
-
-#experience .experience-stage-heading { border-block-end: 0; }
-
-#experience {
-  --record-gap: clamp(.75rem, 1.5vw, 1.2rem);
-  --record-pad: clamp(.95rem, 2vw, 1.5rem);
-}
-#experience .experience-entry {
-  padding: var(--record-pad);
-  outline: 1px solid transparent;
-}
-#experience .experience-entry h3 {
-  font-size: clamp(1.25rem, 2.3vw, 1.95rem);
-}
-
+.experience-entry h3 { margin-block-start: .75rem; }
+.experience-org { margin-block: .5rem clamp(1.25rem, 3vw, 3rem); color: var(--focus); }
+.experience-description { margin-block-start: auto; }
+.experience-entry:first-child { border-color: var(--button); background: var(--button); color: var(--button-ink); }
+.experience-entry:first-child :is(.experience-period, .experience-org, .experience-description) { color: inherit; }
 @media (min-width: 45rem) {
-  #experience .experience-records {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (hover: hover) and (pointer: fine) {
-  #experience .experience-entry:hover { outline-color: var(--focus); }
-}
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  #experience .experience-entry { transition: outline-color .2s ease, translate .2s ease; }
-  #experience .experience-entry:hover { translate: 0 -2px; }
+  .experience-records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

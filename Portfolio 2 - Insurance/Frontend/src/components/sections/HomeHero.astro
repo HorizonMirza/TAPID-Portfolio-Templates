@@ -2,13 +2,13 @@
 import { localize, type Language } from '../../portfolio';
 import CvLink from './CvLink.astro';
 import '../../styles/home.css';
-import '../../styles/home-theme.css';
 
 interface Props { language: Language }
 const { language } = Astro.props;
 const { p } = localize(language);
+const longestWord = Math.max(...p.name.split(/\s+/).map((word) => word.length));
 ---
-<div class="home-demo-stage" data-theme="asuransi" data-design="04" data-art="frame">
+<div class="home-demo-stage" style={`--longest-word: ${longestWord}`}>
   <div class="home-demo-content">
     <div class="home-demo-title">
       <p class="home-demo-role">{p.role}</p>

@@ -6,11 +6,9 @@ import '../../styles/contact.css';
 interface Props {
   language: Language;
   name: string;
-  theme: string;
   channels: FooterChannel[];
-  layout: string;
 }
-const { language, name, theme, channels, layout } = Astro.props;
+const { language, name, channels } = Astro.props;
 const english = language === 'en';
 const year = new Date().getUTCFullYear();
 const hasContact = channels.length > 0;
@@ -23,7 +21,7 @@ const logos = {
   linktree: 'linktree.png',
 };
 ---
-<footer id={hasContact ? 'contact' : undefined} class="contact-footer" data-theme={theme} data-footer-layout={layout}
+<footer id={hasContact ? 'contact' : undefined} class="contact-footer"
         aria-labelledby={hasContact ? 'contact-footer-title' : undefined}>
   <div class="contact-footer-inner">
     {hasContact && <>
