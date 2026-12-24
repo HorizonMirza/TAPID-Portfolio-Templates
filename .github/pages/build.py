@@ -16,7 +16,7 @@ SITE = "https://horizonmirza.github.io/TAPID-Portfolio-Templates/"
 BASE = urlsplit(SITE).path
 PORTFOLIOS = (
     ("teknologi", "Portfolio 1 - Computer Science"),
-    ("asuransi", "Portfolio 2 - Insurence"),
+    ("asuransi", "Portfolio 2 - Insurance"),
     ("management", "Portfolio 3 - Management"),
     ("dkv", "Portfolio 4 - Visual Design"),
     ("finance", "Portfolio 5 - Finance"),
