@@ -41,5 +41,6 @@ Setelah mengubah tampilan atau skrip, periksa di browser: HP, tablet, dan laptop
 - Commit langsung ke `main` dan jangan membuat branch baru, kecuali diminta.
 - Author Horizon Mirza, dengan awalan `[CLAUDIA]` untuk Claude. Contoh: `[CLAUDIA] fix(kontak): betulkan jarak kartu`.
 - Jangan menambahkan `Co-Authored-By` atau atribusi AI lain.
+- Commit tanpa tanda tangan dengan `git commit --no-gpg-sign`, supaya GitHub tidak menampilkan label Unverified.
 - Laporkan hasil pemeriksaan apa adanya, lalu pastikan workflow di GitHub berhasil.
 - Bila audit keamanan mingguan gagal, perbarui paket di keenam tema dengan versi yang sama.
