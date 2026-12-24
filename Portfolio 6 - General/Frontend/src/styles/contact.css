@@ -1,56 +1,54 @@
-.contact-footer-inner { padding-inline: var(--page-gutter); }
-
 .contact-footer {
-  --footer-card-radius: .72rem;
-  --footer-card-padding: .92rem;
-  --footer-gap: .55rem;
-  --footer-title-font: var(--serif);
+  border-block-start: 1px solid var(--line);
+  padding: var(--section-space) var(--page-gutter) 1.75rem;
   background: var(--bg);
   color: var(--ink);
-  padding-block: var(--section-space) 1.5rem;
-  border-block-start: 1px solid var(--line);
 }
-.contact-footer .contact-footer-heading { margin-block-end: clamp(1rem, 1.85vw, 1.75rem); }
+.contact-footer-heading { margin-block-end: var(--heading-space); }
 .contact-footer #contact-footer-title {
-  font: 630 var(--section-heading-size)/1.06 var(--footer-title-font);
-  letter-spacing: -.045em;
+  font: 560 var(--contact-heading-size)/.95 var(--serif);
+  letter-spacing: -.05em;
 }
-.footer-channels {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--footer-gap);
-}
+.footer-channels { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 .footer-channels > li, .footer-channel-copy { min-inline-size: 0; }
 .footer-channel {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: .65rem;
-  min-block-size: 100%;
-  padding: var(--footer-card-padding);
+  gap: 1rem;
+  block-size: 100%;
+  padding: 1rem clamp(1rem, 1.6vw, 1.75rem);
   border: 1px solid var(--line);
-  border-radius: var(--footer-card-radius);
+  border-radius: 0;
   background: var(--surface);
   text-decoration: none;
   line-height: 1.35;
 }
-.footer-channel-icon { display: grid; place-items: center; inline-size: 1.38rem; block-size: 1.38rem; }
-.footer-channel-icon :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.footer-channel-icon { display: grid; place-items: center; inline-size: 1.6rem; block-size: 1.6rem; }
+.footer-channel-icon :is(img, svg) { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
 .footer-channel-icon img.footer-logo-on-dark { display: none; }
 :root[data-mode="dark"] .footer-channel-icon img.footer-logo-on-light { display: none; }
 :root[data-mode="dark"] .footer-channel-icon img.footer-logo-on-dark { display: block; }
-.footer-channel-copy { display: grid; gap: .12rem; }
-.footer-channel-copy strong { font-size: .99rem; }
-.footer-channel-copy > span { font-size: .85rem; color: var(--muted); }
-.footer-channel-arrow { color: var(--muted); font-size: 1.05rem; }
+.footer-channel-copy { display: grid; gap: .1rem; }
+.footer-channel-copy strong { font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
+.footer-channel-copy > span { color: var(--muted); font-size: .95rem; }
+.footer-channel-arrow { color: var(--muted); font-size: 1.25rem; }
 a.footer-channel:hover { border-color: var(--focus); }
-[data-footer-channel="resume"] .footer-channel { background: var(--button); color: var(--button-ink); border-color: var(--button); }
+[data-footer-channel="resume"] .footer-channel { border-color: var(--button); background: var(--button); color: var(--button-ink); }
 [data-footer-channel="resume"] .footer-channel :is(.footer-channel-arrow, .footer-channel-copy > span) { color: inherit; }
-.contact-footer-signoff { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-block-start: 1rem; color: var(--muted); }
-
-@media (max-width: 55rem) {
-  .footer-channels { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.contact-footer-signoff { margin-block-start: clamp(2rem, 4vw, 4rem); color: var(--muted); }
+.contact-footer-signoff small { font-size: .95rem; }
+@media (min-width: 40rem) {
+  .footer-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 33rem) {
-  .footer-channels { grid-template-columns: minmax(0,1fr); }
+@media (min-width: 64rem) {
+  .footer-channels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-channel {
+    grid-template: "icon arrow" auto "copy copy" 1fr / minmax(0, 1fr) auto;
+    align-items: start;
+    min-block-size: 10rem;
+    padding-block: 1.5rem;
+  }
+  .footer-channel-arrow { grid-area: arrow; }
+  .footer-channel-copy { grid-area: copy; align-self: end; }
 }

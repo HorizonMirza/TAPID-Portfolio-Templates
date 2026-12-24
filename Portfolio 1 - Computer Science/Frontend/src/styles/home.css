@@ -1,174 +1,97 @@
 .home-demo-stage {
-  --areas: "title photo" "copy photo";
-  --columns: minmax(0, 1fr) minmax(0, 1fr);
-  --rows: auto auto;
-  --mobile-areas: "title" "photo" "copy";
   --stage-surface: var(--bg);
   --stage-ink: var(--ink);
   --stage-muted: var(--muted);
   --stage-rule: var(--line);
-  --portrait-shape: 0;
-  --stage-gap: clamp(1.05rem, 2.8vw, 3.6rem);
-  --stage-inset: clamp(2.2rem, 4.8vw, 5.1rem) var(--page-gutter);
-  --title-size: clamp(3rem, 6.6vw, 7.45rem);
-  --title-measure: 15ch;
-  --portrait-size: clamp(16rem, 30vw, 33rem);
-  --copy-width: 50ch;
+  --cv-surface: var(--stage-ink);
+  --cv-ink: var(--stage-surface);
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-areas: var(--areas);
-  grid-template-columns: var(--columns);
-  grid-template-rows: var(--rows);
-  gap: var(--stage-gap);
-  min-height: min(43rem, 68svh);
-  padding: var(--stage-inset);
+  gap: 2rem;
+  padding: 2rem var(--page-gutter);
   color: var(--stage-ink);
   background: var(--stage-surface);
-  border-bottom: 1px solid var(--stage-rule);
+  border-block-end: 1px solid var(--stage-rule);
 }
-.home-demo-content { display: contents; }
-.home-demo-title,
-.home-demo-copy,
-.home-demo-portrait { min-width: 0; }
-.home-demo-title { grid-area: title; align-self: end; }
-.home-demo-role {
-  display: inline-block;
-  max-inline-size: 100%;
-  margin-block-end: .85rem;
-  padding: .35em .68em;
-  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
-  border-radius: .18rem;
-  background: var(--role-surface, var(--button));
-  color: var(--role-ink, var(--button-ink));
-  font: 760 clamp(.9rem, .95vw, 1rem)/1.28 var(--demo-label-font, var(--body));
-  letter-spacing: .055em;
-  text-transform: uppercase;
+.home-demo-content {
+  container-type: inline-size;
+  display: grid;
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  align-self: center;
+  min-inline-size: 0;
 }
+.home-demo-role { margin-block-end: clamp(.6rem, 1.1vw, 1.1rem); font-size: clamp(1.05rem, 1.4vw, 1.4rem); font-weight: 600; line-height: 1.3; }
+/* The longest word in the name limits its size, so any name fits its column. */
 .home-demo-title h1 {
-  max-inline-size: var(--title-measure);
-  font: var(--demo-weight, 720) var(--title-size)/var(--demo-line, .91) var(--demo-title-font, var(--body));
-  letter-spacing: var(--demo-tracking, -.067em);
+  font: 700 min(var(--title-size, clamp(3.25rem, 9vw, 9.5rem)), 100cqi / (var(--longest-word) * .6))/.92 var(--body);
+  letter-spacing: -.065em;
 }
-.home-demo-copy { grid-area: copy; max-inline-size: var(--copy-width); }
-.home-demo-headline { font-size: var(--headline-size, clamp(1.35rem, 2.1vw, 2.3rem)); font-weight: 675; line-height: 1.22; }
-.home-demo-intro { margin-block-start: .75rem; max-inline-size: 58ch; color: var(--stage-muted); }
+.home-demo-headline { max-inline-size: 24ch; font-size: clamp(1.45rem, 2.4vw, 2.5rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.15; text-wrap: balance; }
+.home-demo-intro { max-inline-size: 48ch; margin-block-start: .9rem; color: var(--stage-muted); font-size: clamp(1.0625rem, 1.25vw, 1.25rem); }
 .home-demo-portrait {
-  grid-area: photo;
   position: relative;
   overflow: hidden;
-  align-self: var(--photo-align, stretch);
-  justify-self: var(--photo-justify, stretch);
-  width: var(--photo-width, 100%);
-  height: 100%;
-  min-height: var(--portrait-size);
-  max-height: var(--photo-max, none);
-  border-radius: var(--portrait-shape);
-  border: var(--portrait-border, 0);
+  min-inline-size: 0;
+  aspect-ratio: 1;
   background: var(--subtle);
 }
 .home-demo-portrait img {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
-  object-position: var(--subject, center 43%);
-  filter: var(--portrait-filter, none);
+  object-position: 44% top;
 }
-.home-demo-stage[data-art="spotlight"] {
-  --stage-surface: var(--inverse);
-  --stage-ink: #fff;
-  --stage-muted: #f1eef1;
-  --stage-rule: #ffffff70;
-  grid-template-columns: var(--columns);
-}
-.home-demo-stage[data-art="spotlight"] .home-demo-portrait {
-  position: absolute;
-  z-index: -2;
-  inset: 0 0 0 auto;
-  width: var(--spotlight-photo-width, 100%);
-  height: 100%;
-  border: 0;
-  border-radius: 0;
-}
-.home-demo-stage[data-art="spotlight"]::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(var(--shade-direction, 90deg), var(--shade, #13151a) 5%, var(--shade, #13151a) var(--shade-solid, 27%), transparent var(--shade-clear, 88%));
-  content: '';
-}
-
 .home-demo-stage {
-  --title-size: clamp(2.75rem, 5.8vw, 6.45rem);
-}
-.home-demo-stage[data-art="spotlight"] {
-  background-color: var(--shade, var(--stage-surface));
-}
-.home-demo-stage .home-demo-content {
-  display: grid;
-  grid-area: content;
-  align-self: center;
-  gap: clamp(.95rem, 1.35vw, 1.6rem);
-  min-width: 0;
-}
-.home-demo-stage .home-demo-title,
-.home-demo-stage .home-demo-copy { grid-area: auto; }
-.home-demo-stage .home-demo-intro {
-  max-inline-size: 56ch;
-  margin-block-start: .65rem;
-  font-size: clamp(1rem, 1.02vw, 1.125rem);
-  line-height: 1.65;
+  --stage-surface: #0d1830;
+  --stage-ink: #fff;
+  --stage-muted: #dbe4fb;
+  --stage-rule: var(--inverse-line);
 }
 
+/* On phones the photo runs to the screen edges below the text. */
+.home-demo-stage { padding-block-end: 0; }
+.home-demo-portrait { margin-inline: calc(var(--page-gutter) * -1); }
 @media (min-width: 49.01rem) {
   .home-demo-stage {
-    grid-template-areas: var(--main-areas, "content photo");
-    grid-template-rows: minmax(min-content, 1fr);
-    column-gap: clamp(1.4rem, 3vw, 4.25rem);
-    min-height: var(--hero-height);
-    padding-block: clamp(2rem, 4.15vw, 4.5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
+    min-block-size: min(var(--hero-height), 58rem);
+    padding-block: clamp(2.5rem, 5vw, 5rem);
   }
-  .home-demo-stage:not([data-art="spotlight"]) .home-demo-portrait {
-    align-self: center;
-    height: clamp(22rem, 66svh, 40rem);
-    min-height: 0;
+  .home-demo-content { align-self: end; }
+  .home-demo-portrait {
+    position: absolute;
+    z-index: -2;
+    inset: 0 0 0 auto;
+    inline-size: 72%;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+  .home-demo-stage::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, var(--stage-surface) 28%, transparent 72%);
+    content: '';
   }
 }
 @media (49rem < width <= 64rem) {
-  .home-demo-stage {
-    min-height: min(var(--hero-height), 38rem);
-  }
-  .home-demo-stage:not([data-art="spotlight"]) .home-demo-portrait {
-    height: auto;
-    aspect-ratio: 1;
-  }
+  .home-demo-stage { min-block-size: min(var(--hero-height), 40rem); }
+  .home-demo-stage::before { background: linear-gradient(90deg, var(--stage-surface) 34%, transparent 86%); }
+  .home-demo-intro { max-inline-size: 32ch; }
 }
+
 @media (max-width: 49rem) {
-  .home-demo-stage {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas: var(--mobile-areas);
-    min-height: 0;
-    padding: var(--mobile-inset, 1.55rem var(--page-gutter) 2.2rem);
-    gap: 1.05rem;
+  .home-demo-stage { --title-size: clamp(3.25rem, 17vw, 6.5rem); }
+}
+@media (max-width: 49rem) and (orientation: landscape) {
+  .home-demo-stage { --title-size: 4rem; }
+  .home-demo-portrait { aspect-ratio: 2 / 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 49.01rem) {
+  @supports (animation-timeline: view()) {
+    .home-demo-portrait img { animation: portrait-drift linear both; animation-timeline: view(); animation-range: exit; }
+    @keyframes portrait-drift { to { transform: scale(1.08) translateY(4%); } }
   }
-  .home-demo-stage[data-art="spotlight"] { grid-template-columns: minmax(0, 1fr); }
-  .home-demo-stage[data-art="spotlight"] .home-demo-portrait {
-    position: relative;
-    z-index: auto;
-    inset: auto;
-    width: 100%;
-    height: auto;
-    border-radius: var(--portrait-shape);
-  }
-  .home-demo-stage[data-art="spotlight"]::before { display: none; }
-  .home-demo-stage h1 { font-size: clamp(2.65rem, 10.5vw, 4.7rem); }
-  .home-demo-portrait { min-height: var(--mobile-photo, clamp(15rem, 63vw, 24rem)); max-height: none; height: auto; }
-  .home-demo-stage {
-    grid-template-areas: "content" "photo";
-    gap: 1.45rem;
-    padding-block: 1.8rem 2rem;
-  }
-  .home-demo-stage h1 { font-size: clamp(2.45rem, 10vw, 4.1rem); }
 }

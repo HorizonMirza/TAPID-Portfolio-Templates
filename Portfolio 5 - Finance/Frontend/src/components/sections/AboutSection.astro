@@ -18,12 +18,13 @@ const facts = [
   {
     key: 'gpa',
     label: 'GPA',
-    value: education?.gpa && `${format.format(education.gpa.value)} / ${format.format(education.gpa.scale)}`,
+    value: education?.gpa && format.format(education.gpa.value),
+    scale: education?.gpa && format.format(education.gpa.scale),
   },
 ].filter((fact) => fact.value);
 ---
-<section id="about" class="about-section" data-theme="finance" aria-labelledby="about-title">
-  <div class="about-stage" data-layout="center">
+<section id="about" class="about-section" aria-labelledby="about-title">
+  <div class="about-stage">
     <div class="about-intro">
       <div class="about-heading">
         <h2 id="about-title">{copy.about}</h2>
@@ -31,9 +32,9 @@ const facts = [
       <p class="about-summary">{about.description}</p>
     </div>
     {facts.length > 0 && <dl class="about-facts">
-      {facts.map(({ key, label, value }) => <div class="about-fact" data-fact={key}>
+      {facts.map(({ key, label, value, scale }) => <div class="about-fact" data-fact={key}>
         <dt>{label}</dt>
-        <dd>{value}</dd>
+        <dd>{value}{scale && <span class="about-scale"> / {scale}</span>}</dd>
       </div>)}
     </dl>}
   </div>

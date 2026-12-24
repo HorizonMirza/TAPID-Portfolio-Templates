@@ -27,7 +27,7 @@
 }
 .hero-grid { --hero-left: 1.03fr; --hero-right: .97fr; }
 .intro { color: var(--inverse-muted); }
-.hero-grid h1 { font-size: clamp(3rem, 6.55vw, 7.35rem); line-height: .96; letter-spacing: -.075em; margin-top: .52rem; }
+.hero-grid h1 { font-size: clamp(3rem, 6vw, 5.75rem); line-height: .96; letter-spacing: -.075em; margin-top: .52rem; }
 .tagline { font-size: clamp(1.35rem, 2.4vw, 2.3rem); line-height: 1.2; margin-top: .9rem; }
 .intro { margin-top: 1rem; }
 .terminal { align-self: center; margin-inline-end: var(--page-gutter); color: var(--inverse-ink); background: var(--terminal-bg); border: 1px solid var(--inverse-line); border-radius: .65rem; font: .9rem/1.65 var(--mono); overflow: hidden; }

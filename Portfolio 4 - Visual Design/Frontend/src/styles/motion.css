@@ -37,19 +37,10 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--focus) 65%, transparent);
 }
 
-.about-fact {
-  outline: 2px solid transparent;
-  outline-offset: -2px;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .project-preview-card:hover { outline-color: var(--focus); }
-  :is(.footer-channel, .skill-list > li):hover {
+  .footer-channel:hover {
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--focus) 60%, transparent);
-  }
-  .about-fact:hover {
-    outline-color: var(--focus);
-    background-color: color-mix(in srgb, var(--fact-bg, var(--surface)) 94%, var(--focus));
   }
 }
 
@@ -75,9 +66,8 @@
     scale: .97;
   }
 
-  .about-fact { transition: outline-color .2s ease, background-color .2s ease; }
   .project-preview-card { transition: translate .2s ease, outline-color .2s ease; }
-  :is(.footer-channel, .skill-list > li) {
+  .footer-channel {
     transition: translate .2s ease, box-shadow .2s ease, border-color .2s ease;
   }
 
