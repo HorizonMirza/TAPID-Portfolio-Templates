@@ -2,6 +2,8 @@
 
 Six Portfolio Templates for TAP.ID.
 
+**Website:** [horizonmirza.github.io/TAPID-Portfolio-Templates](https://horizonmirza.github.io/TAPID-Portfolio-Templates/)
+
 ## Portfolio Templates
 
 | [Computer Science](https://horizonmirza.github.io/TAPID-Portfolio-Templates/teknologi/) | [Insurance](https://horizonmirza.github.io/TAPID-Portfolio-Templates/asuransi/) |
@@ -27,3 +29,7 @@ Six Portfolio Templates for TAP.ID.
 | `Frontend/public/` | Photos, project images, brand icons, and fonts |
 | `Documentation/` | Client setup guide and Word manual |
 | `.github/pages/` | Gallery source and the build that verifies GitHub Pages links |
+
+## Author
+
+Designed and built by [@Muhammad Mirza](https://github.com/HorizonMirza).
