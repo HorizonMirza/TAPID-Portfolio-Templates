@@ -42,29 +42,19 @@
 :root:has(.project-image-dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .project-image-dialog:not([data-motion-preview]),
+  /* scripts/project-preview.ts animates the dialog. Only the backdrop fades here. */
   .project-image-dialog::backdrop {
     opacity: 1;
     transition: opacity .22s cubic-bezier(.22, .75, .25, 1);
   }
 
-  .project-image-dialog:not([data-motion-preview]) {
-    transform: none;
-    transition-property: opacity, transform;
-  }
-
-  .project-image-dialog[data-closing]:not([data-motion-preview]),
   .project-image-dialog[data-closing]::backdrop {
     opacity: 0;
     transition-duration: .16s;
   }
 
-  .project-image-dialog[data-closing]:not([data-motion-preview]) { transform: translateY(8px) scale(.985); }
-
   @starting-style {
-    .project-image-dialog[open]:not([data-motion-preview]),
     .project-image-dialog[open]::backdrop { opacity: 0; }
-    .project-image-dialog[open]:not([data-motion-preview]) { transform: translateY(8px) scale(.985); }
   }
 }
 
