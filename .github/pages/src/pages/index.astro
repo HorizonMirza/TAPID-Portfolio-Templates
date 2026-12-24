@@ -72,24 +72,23 @@ const address = `https://horizonmirza.github.io${base}`;
     font: 1rem/1.5 management, system-ui, sans-serif;
   }
   main {
-    inline-size: min(84rem, 100%);
-    margin-inline: auto;
-    padding: clamp(2.25rem, 5vw, 4.5rem) clamp(1rem, 3.55vw, 3rem) clamp(2.5rem, 5vw, 4.5rem);
+    padding: clamp(2.5rem, 6vw, 6rem) max(clamp(1.125rem, 4vw, 4.5rem), calc((100vw - 100rem) / 2));
   }
-  header { margin-block-end: clamp(1.75rem, 3.5vw, 3rem); }
+  header { margin-block-end: clamp(2rem, 4.5vw, 4.5rem); }
   h1 {
     margin: 0;
-    font-size: clamp(2.25rem, 5.4vw, 4.25rem);
-    font-weight: 720;
-    line-height: 1.02;
-    letter-spacing: -.05em;
+    max-inline-size: 12ch;
+    font-size: clamp(3rem, 9vw, 9rem);
+    font-weight: 800;
+    line-height: .92;
+    letter-spacing: -.07em;
     text-wrap: balance;
   }
-  p { margin: .9rem 0 0; color: var(--quiet); font-size: clamp(1rem, 1.4vw, 1.2rem); }
+  p { margin: clamp(1rem, 2vw, 2rem) 0 0; color: var(--quiet); font-size: clamp(1.1rem, 1.6vw, 1.5rem); }
   ul {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 1.8vw, 1.6rem);
+    gap: clamp(.75rem, 1.2vw, 1.25rem);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -116,16 +115,16 @@ const address = `https://horizonmirza.github.io${base}`;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-content: space-between;
-    gap: 1rem .75rem;
-    padding: clamp(1rem, 1.5vw, 1.35rem);
+    gap: clamp(1.25rem, 2.4vw, 2.5rem) .75rem;
+    padding: clamp(1.1rem, 1.7vw, 1.75rem);
   }
   strong {
-    font: 700 clamp(1.5rem, 2.2vw, 2rem)/1.05 var(--display);
-    letter-spacing: -.035em;
+    font: 700 clamp(2rem, 3.3vw, 3.5rem)/.98 var(--display);
+    letter-spacing: -.05em;
   }
-  .arrow { font-size: 1.35rem; line-height: 1.2; }
+  .arrow { font-size: 1.75rem; line-height: 1.2; }
   .person { grid-column: 1 / -1; font-weight: 700; line-height: 1.35; }
-  small { display: block; font-size: .9rem; font-weight: 500; }
+  small { display: block; font-size: 1rem; font-weight: 500; }
 
   @media (max-width: 60rem) {
     ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
