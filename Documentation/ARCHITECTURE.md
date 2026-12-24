@@ -7,7 +7,6 @@ Enam situs statis yang berdiri sendiri, ditambah satu galeri. Semuanya memakai A
 ```text
 .
 ├── Portfolio 1..6 - <Tema>/
-│   ├── AGENTS.md              Aturan AI yang ikut tersalin ke repository klien
 │   ├── Documentation/         Manual book Word dan PDF
 │   └── Frontend/              Proyek Astro yang bisa diterbitkan sendiri
 │       ├── public/            Foto, ikon, dan font

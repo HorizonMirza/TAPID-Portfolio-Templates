@@ -1,6 +1,6 @@
 # Aturan Repository
 
-Berlaku untuk semua agen AI dan kontributor. Aturan di folder tema melengkapi file ini.
+Berlaku untuk semua agen AI dan kontributor.
 
 ## Baca sesuai tugas
 
