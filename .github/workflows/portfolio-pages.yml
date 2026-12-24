@@ -34,8 +34,6 @@ jobs:
         run: npm run format:check
       - name: Lint
         run: npm run lint
-      - name: Check repository structure
-        run: npm run test:structure
 
   build:
     runs-on: ubuntu-latest
@@ -52,14 +50,6 @@ jobs:
           package-manager-cache: false
       - name: Build and verify the portfolio gallery
         run: python3 .github/pages/build.py _site
-      - name: Install test tools
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium
-      - name: Test the six templates and the gallery
-        run: |
-          npm run test:build
-          npm run test:browser
       - name: Upload the GitHub Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4

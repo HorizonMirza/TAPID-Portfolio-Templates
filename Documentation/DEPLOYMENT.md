@@ -6,8 +6,8 @@ Setiap push ke `main` menjalankan [Publish portfolio demos](../.github/workflows
 
 | Langkah   | Isi                                                                                                                          |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `quality` | Format, lint, dan struktur repository                                                                                        |
-| `build`   | Membangun situs, memeriksa tautan, dan menjalankan tes browser                                                               |
+| `quality` | Format dan lint                                                                                                              |
+| `build`   | Memeriksa data, membangun situs, dan memeriksa tautan                                                                        |
 | `deploy`  | Menerbitkan ke [horizonmirza.github.io/TAPID-Portfolio-Templates](https://horizonmirza.github.io/TAPID-Portfolio-Templates/) |
 
 Bila hasil lama masih terlihat, tekan **Ctrl + F5**.

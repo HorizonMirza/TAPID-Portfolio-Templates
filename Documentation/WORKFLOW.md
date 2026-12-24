@@ -6,7 +6,6 @@ Pakai Node.js 24 LTS dan Python 3. Dari folder utama:
 
 ```sh
 npm ci
-npx playwright install chromium
 python3 .github/pages/build.py _site
 ```
 
@@ -24,21 +23,23 @@ Untuk melihat satu tema, buka folder `Frontend` miliknya lalu jalankan `npm run 
 
 ## Memeriksa
 
-| Yang diubah               | Perintah minimum                                    |
-| ------------------------- | --------------------------------------------------- |
-| Dokumen                   | `npm run format:check` dan `npm run test:structure` |
-| `portfolio.json`          | `npm run check` dan `npm run build` di `Frontend`   |
-| CSS, komponen, atau skrip | `npm test`                                          |
-| Galeri atau skrip build   | `npm test`                                          |
+| Yang diubah               | Perintah minimum                                         |
+| ------------------------- | -------------------------------------------------------- |
+| Dokumen                   | `npm run format:check`                                   |
+| `portfolio.json`          | `npm run check` dan `npm run build` di `Frontend`        |
+| CSS, komponen, atau skrip | `npm run format:check`, `npm run lint`, dan build galeri |
+| Galeri atau skrip build   | `npm run format:check`, `npm run lint`, dan build galeri |
 
-`npm run format` merapikan format otomatis. `npm test` menjalankan semua pemeriksaan yang juga dijalankan GitHub.
+`npm run format` merapikan format otomatis. Build galeri adalah perintah `build.py` di bagian Persiapan.
+
+Setelah mengubah tampilan atau skrip, periksa sendiri di browser: ukuran HP, tablet, dan laptop, mode terang dan gelap, `/` dan `/id/`, menu, serta pratinjau gambar.
 
 ## Commit
 
 - Commit langsung ke `main` dan jangan membuat branch baru, kecuali diminta.
 - Author selalu Horizon Mirza.
 - Awali pesan dengan nama agen, lalu jenis dan lingkupnya: `[CLAUDIA] fix(kontak): betulkan jarak kartu`.
-- Jenis yang dipakai: `feat`, `fix`, `style`, `refactor`, `docs`, `test`, `ci`, dan `chore`.
+- Jenis yang dipakai: `feat`, `fix`, `style`, `refactor`, `docs`, `ci`, dan `chore`.
 - Jangan menambahkan `Co-Authored-By` atau atribusi AI lain.
 
 Setelah push, pastikan workflow di GitHub berhasil dan periksa situsnya.
@@ -48,7 +49,7 @@ Setelah push, pastikan workflow di GitHub berhasil dan periksa situsnya.
 Workflow [Security audit](../.github/workflows/security.yml) memeriksa celah keamanan setiap minggu. Bila gagal:
 
 1. Perbarui paket di keenam tema dengan versi yang sama.
-2. Jalankan `npm test`.
+2. Jalankan build galeri dan periksa hasilnya di browser.
 3. Commit dengan jenis `fix(deps)`.
 
 Dependabot sengaja tidak membuat pull request, karena commit-nya akan menambah nama lain di daftar Contributors.

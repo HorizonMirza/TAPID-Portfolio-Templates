@@ -4,7 +4,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 ## Belum dirilis
 
-Belum ada perubahan.
+### Dihapus
+
+- Folder `Tests` dan tes browser otomatis.
 
 ## 1.0.0 - 2026-12-24
 

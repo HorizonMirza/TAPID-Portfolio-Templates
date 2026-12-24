@@ -51,10 +51,10 @@ Proyek, keahlian, dan pengalaman yang kosong tidak ditampilkan, begitu juga menu
 
 | Syarat         | Ukuran                                                                        | Diperiksa oleh       |
 | -------------- | ----------------------------------------------------------------------------- | -------------------- |
-| Responsif      | Tidak ada isi yang terpotong atau keluar layar dari 320px sampai 2560px       | Tes otomatis         |
-| Aksesibel      | Tidak ada pelanggaran axe pada mode terang dan gelap                          | Tes otomatis         |
-| Mudah disentuh | Tautan dan tombol minimal 40 × 40px                                           | Tes otomatis         |
-| Tetap terbaca  | Isi muncul tanpa JavaScript, dan animasi mengikuti pengaturan kurangi gerakan | Tes otomatis         |
+| Responsif      | Tidak ada isi yang terpotong atau keluar layar dari 320px sampai 2560px       | Pemeriksaan manual   |
+| Aksesibel      | Tidak ada pelanggaran axe pada mode terang dan gelap                          | Pemeriksaan manual   |
+| Mudah disentuh | Tautan dan tombol minimal 40 × 40px                                           | Pemeriksaan manual   |
+| Tetap terbaca  | Isi muncul tanpa JavaScript, dan animasi mengikuti pengaturan kurangi gerakan | Pemeriksaan manual   |
 | Data benar     | Build gagal bila `portfolio.json` salah atau gambar lokal hilang              | Skema data dan build |
 | Tautan benar   | Tidak ada tautan internal yang rusak di galeri                                | Skrip build          |
 

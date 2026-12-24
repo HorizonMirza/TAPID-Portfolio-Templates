@@ -8,7 +8,7 @@ Daftar semua dokumen di repository ini. Mulai dari baris yang sesuai dengan kebu
 | [SERAH_TERIMA.md](SERAH_TERIMA.md)   | Daftar periksa dari penerimaan data sampai situs diserahkan | Tim TAP.ID              |
 | [PRD.md](PRD.md)                     | Tujuan produk, pengguna, fitur, dan batas cakupan           | Pemilik produk, penguji |
 | [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Warna, font, bentuk, dan ciri khas tiap tema                | Desainer, pengembang    |
-| [ARCHITECTURE.md](ARCHITECTURE.md)   | Struktur kode, alur data, galeri, dan tes                   | Pengembang              |
+| [ARCHITECTURE.md](ARCHITECTURE.md)   | Struktur kode, alur data, dan galeri                        | Pengembang              |
 | [DEPLOYMENT.md](DEPLOYMENT.md)       | GitHub Pages, Vercel, dan cara kembali ke versi lama        | Pengembang              |
 | [WORKFLOW.md](WORKFLOW.md)           | Cara mengubah, memeriksa, commit, dan merilis               | Pengembang              |
 

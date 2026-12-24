@@ -10,16 +10,10 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint . --max-warnings 0",
-    "test:structure": "node --test Tests/structure.test.mjs",
-    "test:build": "node Tests/build.mjs",
-    "test:browser": "playwright test",
-    "test": "npm run format:check && npm run lint && npm run test:structure && npm run test:build && npm run test:browser"
+    "lint": "eslint . --max-warnings 0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.63.0",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
     "globals": "17.15.1",

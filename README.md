@@ -27,7 +27,7 @@ Six Portfolio Templates for TAP.ID.
 | [Handover checklist](Documentation/SERAH_TERIMA.md) | Checks from receiving data to handing over the site |
 | [Product requirements](Documentation/PRD.md)        | Goals, users, features, and scope                   |
 | [Design system](Documentation/DESIGN_SYSTEM.md)     | Colors, fonts, and the identity of each theme       |
-| [Architecture](Documentation/ARCHITECTURE.md)       | Code structure, data flow, and tests                |
+| [Architecture](Documentation/ARCHITECTURE.md)       | Code structure and data flow                        |
 | [Deployment](Documentation/DEPLOYMENT.md)           | GitHub Pages, Vercel, and rollback                  |
 | [Workflow](Documentation/WORKFLOW.md)               | Changing, checking, committing, and releasing       |
 | [Changelog](CHANGELOG.md)                           | Version history                                     |
@@ -39,7 +39,6 @@ Six Portfolio Templates for TAP.ID.
 | `Portfolio 1–6/Frontend/`      | A standalone Astro site for each theme                        |
 | `Portfolio 1–6/Documentation/` | The Word and PDF manual for each theme                        |
 | `Documentation/`               | Guides for the whole repository                               |
-| `Tests/`                       | Structure, interaction, layout, and accessibility tests       |
 | `.github/pages/`               | Gallery source and the build that verifies GitHub Pages links |
 | `.github/workflows/`           | Checks, publishing, and the weekly security audit             |
 

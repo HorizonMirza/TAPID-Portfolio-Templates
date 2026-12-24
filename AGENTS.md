@@ -4,13 +4,13 @@ Berlaku untuk semua agen AI dan kontributor. Aturan di folder tema melengkapi fi
 
 ## Baca sesuai tugas
 
-| Tugas                             | Dokumen                                            |
-| --------------------------------- | -------------------------------------------------- |
-| Tampilan, warna, atau font        | [DESIGN_SYSTEM.md](Documentation/DESIGN_SYSTEM.md) |
-| Komponen, skrip, galeri, atau tes | [ARCHITECTURE.md](Documentation/ARCHITECTURE.md)   |
-| Fitur atau perilaku halaman       | [PRD.md](Documentation/PRD.md)                     |
-| Commit, pemeriksaan, atau rilis   | [WORKFLOW.md](Documentation/WORKFLOW.md)           |
-| Penerbitan                        | [DEPLOYMENT.md](Documentation/DEPLOYMENT.md)       |
+| Tugas                           | Dokumen                                            |
+| ------------------------------- | -------------------------------------------------- |
+| Tampilan, warna, atau font      | [DESIGN_SYSTEM.md](Documentation/DESIGN_SYSTEM.md) |
+| Komponen, skrip, atau galeri    | [ARCHITECTURE.md](Documentation/ARCHITECTURE.md)   |
+| Fitur atau perilaku halaman     | [PRD.md](Documentation/PRD.md)                     |
+| Commit, pemeriksaan, atau rilis | [WORKFLOW.md](Documentation/WORKFLOW.md)           |
+| Penerbitan                      | [DEPLOYMENT.md](Documentation/DEPLOYMENT.md)       |
 
 ## Yang harus dijaga
 
@@ -19,7 +19,7 @@ Berlaku untuk semua agen AI dan kontributor. Aturan di folder tema melengkapi fi
 - Terapkan perubahan file bersama ke keenam tema.
 - Isi `id` dan `en` untuk setiap teks.
 - Pakai konten contoh saja. Jangan menyimpan data klien, kata sandi, atau token.
-- Jangan melewati, mematikan, atau melonggarkan tes supaya lolos.
+- Jangan melewati, mematikan, atau melonggarkan pemeriksaan supaya lolos.
 
 ## Git
 

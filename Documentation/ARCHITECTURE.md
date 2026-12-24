@@ -19,7 +19,6 @@ Enam situs statis yang berdiri sendiri, ditambah satu galeri. Semuanya memakai A
 │           ├── scripts/       Mode warna, navigasi, bahasa, dan animasi
 │           └── styles/        Satu file CSS untuk setiap bagian
 ├── Documentation/             Dokumen seluruh repository
-├── Tests/                     Tes otomatis
 └── .github/
     ├── pages/                 Sumber galeri dan skrip build
     └── workflows/             Pemeriksaan, penerbitan, dan audit keamanan
@@ -61,7 +60,7 @@ flowchart LR
 
 Setiap folder tema harus bisa disalin ke repository klien dan langsung jalan. Karena itu komponen dan skrip yang sama sengaja ada di keenam folder, bukan dijadikan satu paket.
 
-Risikonya, satu salinan bisa tertinggal saat yang lain diperbaiki. `Tests/structure.test.mjs` mencegahnya dengan membandingkan semua file bersama. File yang boleh berbeda tercantum di awal tes itu.
+Risikonya, satu salinan bisa tertinggal saat yang lain diperbaiki. Karena itu, setiap perubahan file bersama harus disalin ke keenam tema dalam commit yang sama.
 
 ## Galeri
 
@@ -72,15 +71,3 @@ Risikonya, satu salinan bisa tertinggal saat yang lain diperbaiki. `Tests/struct
 3. Menyesuaikan alamat setiap tema dengan subfoldernya di GitHub Pages.
 4. Membangun halaman galeri dan halaman 404 dari `.github/pages/src/`.
 5. Memeriksa semua tautan internal dan alamat di CSS.
-
-## Tes
-
-| File                    | Yang diperiksa                                                                          |
-| ----------------------- | --------------------------------------------------------------------------------------- |
-| `structure.test.mjs`    | Kesamaan file antartema, dependensi, manual, dan tautan dokumen                         |
-| `interaction.spec.ts`   | Mode warna, menu, bahasa, pratinjau gambar, tab, animasi, dan tampilan tanpa JavaScript |
-| `responsive.spec.ts`    | Tata letak di 14 ukuran layar dan dua bahasa                                            |
-| `accessibility.spec.ts` | Aksesibilitas dengan axe pada mode terang dan gelap                                     |
-| `gallery.spec.ts`       | Tautan galeri dan halaman 404                                                           |
-
-Tes browser memakai dua varian setiap tema: konten lengkap, dan konten tanpa foto untuk meniru klien yang belum mengirim gambar. `Tests/build.mjs` menyiapkan keduanya.
