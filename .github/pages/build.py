@@ -24,6 +24,9 @@ PORTFOLIOS = (
 )
 HTML_URL = re.compile(r"""(\b(?:href|src|poster|action)\s*=\s*)(["'])/(?!/)([^"']*)(\2)""")
 CSS_URL = re.compile(r"""(url\(\s*["']?)/(?!/)""")
+STYLE = re.compile(r"(<style\b[^>]*>)(.*?)(</style>)", re.DOTALL)
+# Root-relative CSS address that does not stay inside the published site.
+OUTSIDE_CSS_URL = re.compile(rf"""url\(\s*["']?(/(?!/)(?!{re.escape(BASE.lstrip("/"))})[^"')]*)""")
 
 
 class Page(HTMLParser):
@@ -38,6 +41,25 @@ class Page(HTMLParser):
         if attrs.get("id"):
             self.ids.add(attrs["id"])
         self.links.extend(attrs[attr] for attr in ("href", "src", "poster") if attrs.get(attr))
+
+
+def scope_css(css, scope):
+    return CSS_URL.sub(lambda match: match[1] + scope, css)
+
+
+def scope_html(html, scope):
+    html = HTML_URL.sub(lambda match: f"{match[1]}{match[2]}{scope}{match[3]}{match[4]}", html)
+    # Astro places small stylesheets directly in the page.
+    return STYLE.sub(lambda match: match[1] + scope_css(match[2], scope) + match[3], html)
+
+
+def check_css(output):
+    for file in (*output.rglob("*.css"), *output.rglob("*.html")):
+        source = file.read_text(encoding="utf-8")
+        styles = [source] if file.suffix == ".css" else [match[2] for match in STYLE.finditer(source)]
+        for style in styles:
+            if outside := OUTSIDE_CSS_URL.search(style):
+                raise ValueError(f"{file} has CSS that references a path outside the site: {outside[1]}")
 
 
 def check_links(output):
@@ -95,12 +117,9 @@ def build_sites(output, require_install, prebuilt):
             target = output / slug / file.relative_to(build)
             target.parent.mkdir(parents=True, exist_ok=True)
             if file.suffix == ".html":
-                html = file.read_text(encoding="utf-8")
-                html = HTML_URL.sub(lambda m: f"{m[1]}{m[2]}{scope}{m[3]}{m[4]}", html)
-                target.write_text(html, encoding="utf-8")
+                target.write_text(scope_html(file.read_text(encoding="utf-8"), scope), encoding="utf-8")
             elif file.suffix == ".css":
-                css = file.read_text(encoding="utf-8")
-                target.write_text(CSS_URL.sub(lambda m: m[1] + scope, css), encoding="utf-8")
+                target.write_text(scope_css(file.read_text(encoding="utf-8"), scope), encoding="utf-8")
             else:
                 shutil.copyfile(file, target)
         if not (output / slug / "404.html").is_file():
@@ -142,6 +161,7 @@ def main():
         parser.error(f"Use an empty output directory: {output}")
     build_sites(output, not args.installed, args.prebuilt)
     build_gallery(output)
+    check_css(output)
     check_links(output)
     print(f"Verified all links across {sum(1 for _ in output.rglob('*.html'))} HTML pages.")
 
