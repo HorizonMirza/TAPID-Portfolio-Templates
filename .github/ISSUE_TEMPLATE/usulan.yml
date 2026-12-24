@@ -1,0 +1,19 @@
+name: Usulan
+description: Usulkan fitur, perbaikan desain, atau tema baru.
+title: '[Usulan] '
+labels: [enhancement]
+body:
+  - type: textarea
+    id: kebutuhan
+    attributes:
+      label: Kebutuhan
+      description: Masalah apa yang ingin diselesaikan, dan untuk siapa?
+    validations:
+      required: true
+  - type: textarea
+    id: usulan
+    attributes:
+      label: Usulan
+      description: Lampirkan contoh atau gambar bila ada.
+    validations:
+      required: true
