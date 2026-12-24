@@ -9,7 +9,7 @@
   border-block-end: 1px solid var(--line);
 }
 #experience.experience-demos { padding-block: 0; border-block-start: 0; scroll-margin-block-start: 0; }
-#experience.experience-demos:not([data-experience-demos]) {
+#experience.experience-demos {
   border-block-start: var(--record-start-border, 1px solid var(--line));
   border-block-end: 0;
 }
@@ -24,7 +24,7 @@
   gap: .75rem;
   margin-block-end: clamp(1rem, 2.5vw, 1.9rem);
 }
-.experience-demos :is(#experience-preview-title, #experience-title) { font: 730 var(--section-heading-size)/1.06 var(--record-type); letter-spacing: -.045em; }
+.experience-demos #experience-title { font: 730 var(--section-heading-size)/1.06 var(--record-type); letter-spacing: -.045em; }
 .experience-content, .experience-records, .experience-entry { min-inline-size: 0; }
 .experience-records { display: grid; gap: var(--record-gap); }
 .experience-entry {
@@ -56,11 +56,11 @@
   letter-spacing: -.045em;
 }
 [data-layout="organization"] .experience-period { grid-column: 1; margin: 0; }
-[data-layout="organization"] .experience-entry :is(h3,.experience-description) { grid-column: 2; }
+[data-layout="organization"] .experience-entry :is(h3, .experience-description) { grid-column: 2; }
 [data-layout="organization"] .experience-entry h3 { grid-row: 1; margin-block-end: .7rem; font-size: clamp(1.15rem,1.85vw,1.75rem); }
 [data-layout="organization"] .experience-description { grid-row: 2 / span 2; }
 @media (max-width: 37rem) {
-  :is([data-layout="resume"],[data-layout="dossier"],[data-layout="organization"],[data-layout="ledger"]) .experience-entry { display: block; }
+  [data-layout="organization"] .experience-entry { display: block; }
   [data-layout="organization"] .experience-org { margin-block: .45rem .55rem; }
 }
 
@@ -69,13 +69,13 @@
 .experience-entry h3 { font-weight: 780; letter-spacing: -.05em; }
 
 @media (hover: hover) and (pointer: fine) {
-  #experience:not([data-experience-demos]) .experience-entry { outline: 2px solid transparent; }
-  #experience:not([data-experience-demos]) .experience-entry:hover { outline-color: var(--focus); }
+  #experience .experience-entry { outline: 2px solid transparent; }
+  #experience .experience-entry:hover { outline-color: var(--focus); }
 
   @media (prefers-reduced-motion: no-preference) {
-    #experience:not([data-experience-demos]) .experience-entry { transition: outline-color .2s ease, translate .2s ease; }
-    #experience:not([data-experience-demos]) .experience-entry:hover { translate: 0 -2px; }
+    #experience .experience-entry { transition: outline-color .2s ease, translate .2s ease; }
+    #experience .experience-entry:hover { translate: 0 -2px; }
   }
 }
 
-#experience:not([data-experience-demos]) .experience-stage-heading { border-block-end: 0; }
+#experience .experience-stage-heading { border-block-end: 0; }

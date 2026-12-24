@@ -76,19 +76,19 @@
   filter: var(--portrait-filter, none);
 }
 
-.home-demo-stage:not([data-demo-stage]) {
+.home-demo-stage {
   --title-size: clamp(2.75rem, 5.8vw, 6.45rem);
 }
-.home-demo-stage:not([data-demo-stage]) .home-demo-content {
+.home-demo-stage .home-demo-content {
   display: grid;
   grid-area: content;
   align-self: center;
   gap: clamp(.95rem, 1.35vw, 1.6rem);
   min-width: 0;
 }
-.home-demo-stage:not([data-demo-stage]) .home-demo-title,
-.home-demo-stage:not([data-demo-stage]) .home-demo-copy { grid-area: auto; }
-.home-demo-stage:not([data-demo-stage]) .home-demo-intro {
+.home-demo-stage .home-demo-title,
+.home-demo-stage .home-demo-copy { grid-area: auto; }
+.home-demo-stage .home-demo-intro {
   max-inline-size: 56ch;
   margin-block-start: .65rem;
   font-size: clamp(1rem, 1.02vw, 1.125rem);
@@ -96,24 +96,24 @@
 }
 
 @media (min-width: 49.01rem) {
-  .home-demo-stage:not([data-demo-stage]) {
+  .home-demo-stage {
     grid-template-areas: var(--main-areas, "content photo");
     grid-template-rows: minmax(min-content, 1fr);
     column-gap: clamp(1.4rem, 3vw, 4.25rem);
     min-height: var(--hero-height);
     padding-block: clamp(2rem, 4.15vw, 4.5rem);
   }
-  .home-demo-stage:not([data-demo-stage], [data-art="spotlight"]) .home-demo-portrait {
+  .home-demo-stage .home-demo-portrait {
     align-self: center;
     height: clamp(22rem, 66svh, 40rem);
     min-height: 0;
   }
 }
 @media (49rem < width <= 64rem) {
-  .home-demo-stage:not([data-demo-stage]) {
+  .home-demo-stage {
     min-height: min(var(--hero-height), 38rem);
   }
-  .home-demo-stage:not([data-demo-stage], [data-art="spotlight"]) .home-demo-portrait {
+  .home-demo-stage .home-demo-portrait {
     height: auto;
     aspect-ratio: 1;
   }
@@ -129,10 +129,10 @@
   }
   .home-demo-stage h1 { font-size: clamp(2.65rem, 10.5vw, 4.7rem); }
   .home-demo-portrait { min-height: var(--mobile-photo, clamp(15rem, 63vw, 24rem)); max-height: none; height: auto; }
-  .home-demo-stage:not([data-demo-stage]) {
+  .home-demo-stage {
     grid-template-areas: "content" "photo";
     gap: 1.45rem;
     padding-block: 1.8rem 2rem;
   }
-  .home-demo-stage:not([data-demo-stage]) h1 { font-size: clamp(2.45rem, 10vw, 4.1rem); }
+  .home-demo-stage h1 { font-size: clamp(2.45rem, 10vw, 4.1rem); }
 }

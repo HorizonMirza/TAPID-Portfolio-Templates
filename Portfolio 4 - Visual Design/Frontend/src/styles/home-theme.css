@@ -6,7 +6,7 @@
   --stage-surface: var(--surface);
 }
 
-.home-demo-stage:is([data-design="01"], [data-design="06"]) {
+.home-demo-stage[data-design="01"] {
   --role-surface: var(--button-ink);
   --role-ink: var(--button);
 }

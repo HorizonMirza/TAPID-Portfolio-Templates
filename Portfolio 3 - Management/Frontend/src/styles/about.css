@@ -3,13 +3,11 @@
   --about-label-font: var(--body);
   --about-radius: .45rem;
   --about-accent: var(--focus);
-  --about-tint: color-mix(in srgb, var(--button) 12%, var(--surface));
-  --about-strong: color-mix(in srgb, var(--button) 20%, var(--surface));
   display: flex;
   flex-direction: column;
   background: var(--bg);
 }
-.about-section[data-theme="management"] { --about-radius: 0; --about-tint: color-mix(in srgb, var(--button) 16%, var(--surface)); }
+.about-section[data-theme="management"] { --about-radius: 0; }
 
 .about-stage {
   --stage-columns: minmax(0, .9fr) minmax(0, 1.1fr);
@@ -31,7 +29,7 @@
   background-image: var(--about-pattern, none);
   background-size: 2.15rem 2.15rem;
 }
-.about-section:not(.about-demos) .about-stage {
+.about-section .about-stage {
   min-block-size: 0;
   padding-block: var(--section-space);
   border-block-end: 0;
