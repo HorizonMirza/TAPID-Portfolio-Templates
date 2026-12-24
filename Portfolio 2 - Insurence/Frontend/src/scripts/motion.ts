@@ -2,10 +2,13 @@ import { gsap } from 'gsap';
 import Lenis from 'lenis';
 import { animate } from 'motion/mini';
 
+export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
 const previewOffset = 'translateY(8px) scale(.985)';
 const previewEase = [.22, .75, .25, 1] as const;
 
-function reveal(element: HTMLElement, done: () => void) {
+/** Fades an element in once it scrolls into view. */
+export function reveal(element: HTMLElement, done: () => void) {
   const tween = gsap.fromTo(element, { opacity: 0, y: 8 }, {
     opacity: 1,
     y: 0,
@@ -17,10 +20,11 @@ function reveal(element: HTMLElement, done: () => void) {
       done();
     },
   });
-  return { cancel: () => tween.revert() };
+  return { cancel: () => { tween.revert(); } };
 }
 
-function preview(element: HTMLElement, opening: boolean) {
+/** Animates the project image dialog open or closed. */
+export function animatePreview(element: HTMLElement, opening: boolean) {
   return animate(element, opening ? {
     opacity: [0, 1],
     transform: [previewOffset, 'none'],
@@ -30,9 +34,9 @@ function preview(element: HTMLElement, opening: boolean) {
   }, { duration: opening ? .22 : .16, ease: previewEase });
 }
 
-function scroll(top: number, duration: number, done: () => void) {
+/** Scrolls the page to a position. Returns a function that stops the scroll. */
+export function scrollToPosition(top: number, duration: number, done: () => void) {
   const lenis = new Lenis({ smoothWheel: false, syncTouch: false, autoResize: false, autoRaf: false });
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let active = true;
   const cancel = () => {
@@ -46,7 +50,7 @@ function scroll(top: number, duration: number, done: () => void) {
     done();
   };
   const tick = (time: number) => {
-    if (reduced.matches) {
+    if (reducedMotion.matches) {
       finish();
       return;
     }
@@ -62,12 +66,4 @@ function scroll(top: number, duration: number, done: () => void) {
   });
   if (active) frame = requestAnimationFrame(tick);
   return cancel;
-}
-
-export const portfolioMotion = { reveal, preview, scroll };
-
-declare global {
-  interface Window {
-    tapidMotion?: typeof portfolioMotion;
-  }
 }
