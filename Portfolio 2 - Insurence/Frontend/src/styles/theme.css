@@ -11,9 +11,6 @@
   --deep: color-mix(in srgb, var(--clover) 35%, #101f18);
   --focus: color-mix(in srgb, var(--clover) 37%, #16241b);
   --button: var(--green); --button-ink: var(--green-ink);
-  --inverse: var(--deep);
-  --inverse-muted: color-mix(in srgb, var(--clover) 22%, white);
-  --inverse-line: color-mix(in srgb, var(--clover) 55%, white);
 }
 :root[data-mode="dark"] {
   --bg: color-mix(in srgb, var(--clover) 10%, #0e1914);

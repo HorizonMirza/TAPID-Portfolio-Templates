@@ -8,7 +8,7 @@
   background: var(--bg);
   border-block-end: 1px solid var(--line);
 }
-.project-previews:not([data-project-demos]) {
+.project-previews {
   background: var(--surface);
   border-block-start: 1px solid var(--line);
   border-block-end: 0;
@@ -32,7 +32,7 @@
 }
 
 .project-preview-stage { padding-block: var(--section-space); }
-.project-previews:not([data-project-demos]) .project-preview-stage {
+.project-previews .project-preview-stage {
   border-block-start: 0;
   background-image: none;
 }

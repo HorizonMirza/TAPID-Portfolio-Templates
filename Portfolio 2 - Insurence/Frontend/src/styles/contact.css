@@ -63,5 +63,4 @@ a.footer-channel:hover { border-color: var(--focus); }
 @media (max-width: 33rem) {
   .footer-channels,
   [data-footer-layout="split"] .footer-channels { grid-template-columns: minmax(0,1fr); }
-  :is([data-footer-layout="rail"],[data-footer-layout="centered"]) .footer-channels { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }

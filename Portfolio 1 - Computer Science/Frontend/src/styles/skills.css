@@ -12,7 +12,7 @@
   border-block-start: 0;
   scroll-margin-block-start: 0;
 }
-#skills.skill-previews:not([data-skill-demos]) {
+#skills.skill-previews {
   border-block-start: var(--skill-start-border, 1px solid var(--line));
   border-block-end: 0;
 }
@@ -26,7 +26,7 @@
   gap: .8rem;
   margin-block-end: clamp(1.2rem, 2.6vw, 2.1rem);
 }
-.skill-previews :is(#skill-preview-title, #skills-title) { font: 730 var(--section-heading-size)/1.05 var(--skill-title); letter-spacing: -.05em; }
+.skill-previews #skills-title { font: 730 var(--section-heading-size)/1.05 var(--skill-title); letter-spacing: -.05em; }
 .skill-content,
 .skill-list { min-inline-size: 0; }
 
