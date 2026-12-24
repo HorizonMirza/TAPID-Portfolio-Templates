@@ -10,7 +10,11 @@ type Mode = 'light' | 'dark';
 let chosen = readChoice();
 
 function readChoice() {
-  try { return localStorage.getItem(storageKey); } catch { return null; }
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
 }
 
 function currentMode(): Mode {
@@ -31,7 +35,9 @@ function applyMode() {
 
 function toggleMode() {
   chosen = currentMode() === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem(storageKey, chosen); } catch {}
+  try {
+    localStorage.setItem(storageKey, chosen);
+  } catch {}
   if (!reducedMotion.matches && document.startViewTransition) {
     document.startViewTransition(applyMode);
   } else {

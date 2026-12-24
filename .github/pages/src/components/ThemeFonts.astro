@@ -2,11 +2,16 @@
 import { base, portfolios } from '../portfolios';
 
 // Each template publishes its own font. The family name matches the template's slug.
-const fonts = portfolios.map(({ slug }) => `@font-face {
+const fonts = portfolios
+  .map(
+    ({ slug }) => `@font-face {
   font-family: ${slug};
   src: url('${base}${slug}/fonts/theme.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
-}`).join('\n');
+}`,
+  )
+  .join('\n');
 ---
+
 <style is:inline set:html={fonts}></style>

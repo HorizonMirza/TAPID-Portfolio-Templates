@@ -2,11 +2,14 @@
 import { localize, type Language } from '../../portfolio';
 import '../../styles/skills.css';
 
-interface Props { language: Language }
+interface Props {
+  language: Language;
+}
 const { language } = Astro.props;
 const { skills, copy } = localize(language);
 const english = language === 'en';
 ---
+
 <section id="skills" class="skill-previews" aria-labelledby="skills-title">
   <div id="skill-preview-stage" class="skill-stage wrap">
     <header class="skill-stage-head">
@@ -15,7 +18,9 @@ const english = language === 'en';
 
     <div class="skill-content">
       <ul class="skill-list">
-        {skills.map((skill) => <li>{skill}</li>)}
+        {skills.map((skill) => (
+          <li>{skill}</li>
+        ))}
       </ul>
       {!skills.length && <p>{english ? 'No skills yet.' : 'Belum ada keahlian.'}</p>}
     </div>

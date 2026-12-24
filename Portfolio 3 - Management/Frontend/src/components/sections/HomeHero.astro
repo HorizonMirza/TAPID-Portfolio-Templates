@@ -3,11 +3,14 @@ import { localize, type Language } from '../../portfolio';
 import CvLink from './CvLink.astro';
 import '../../styles/home.css';
 
-interface Props { language: Language }
+interface Props {
+  language: Language;
+}
 const { language } = Astro.props;
 const { p } = localize(language);
 const longestWord = Math.max(...p.name.split(/\s+/).map((word) => word.length));
 ---
+
 <div class="home-demo-stage" style={`--longest-word: ${longestWord}`}>
   <div class="home-demo-content">
     <div class="home-demo-title">
@@ -20,7 +23,9 @@ const longestWord = Math.max(...p.name.split(/\s+/).map((word) => word.length));
       <CvLink href={p.cvUrl} />
     </div>
   </div>
-  {p.portrait && <figure class="home-demo-portrait" data-loading-media>
-    <img src={p.portrait.src} alt={p.portrait.alt} fetchpriority="high" />
-  </figure>}
+  {p.portrait && (
+    <figure class="home-demo-portrait" data-loading-media>
+      <img src={p.portrait.src} alt={p.portrait.alt} fetchpriority="high" />
+    </figure>
+  )}
 </div>

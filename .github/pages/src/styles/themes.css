@@ -1,25 +1,61 @@
 /* Colors and shapes of the six templates, shared by the gallery and the 404 page. */
-[data-theme="teknologi"] {
-  --accent: #2859e8; --wash: #f5f7ff; --ink: #101c37; --midnight: #0b1429; --glow: #90b3ff;
-  --on-accent: #fff; --display: teknologi, sans-serif; --radius: .45rem;
+[data-theme='teknologi'] {
+  --accent: #2859e8;
+  --wash: #f5f7ff;
+  --ink: #101c37;
+  --midnight: #0b1429;
+  --glow: #90b3ff;
+  --on-accent: #fff;
+  --display: teknologi, sans-serif;
+  --radius: 0.45rem;
 }
-[data-theme="asuransi"] {
-  --accent: #32a85a; --wash: #f1faf3; --ink: #13251a; --midnight: #13271c; --glow: #8ee6a6;
-  --on-accent: #0a1b0f; --display: asuransi, sans-serif; --radius: 1.35rem;
+[data-theme='asuransi'] {
+  --accent: #32a85a;
+  --wash: #f1faf3;
+  --ink: #13251a;
+  --midnight: #13271c;
+  --glow: #8ee6a6;
+  --on-accent: #0a1b0f;
+  --display: asuransi, sans-serif;
+  --radius: 1.35rem;
 }
-[data-theme="management"] {
-  --accent: #ffdf24; --wash: #fffdf0; --ink: #241b00; --midnight: #231c0c; --glow: #ffe55c;
-  --on-accent: #241b00; --display: management, sans-serif; --radius: 0;
+[data-theme='management'] {
+  --accent: #ffdf24;
+  --wash: #fffdf0;
+  --ink: #241b00;
+  --midnight: #231c0c;
+  --glow: #ffe55c;
+  --on-accent: #241b00;
+  --display: management, sans-serif;
+  --radius: 0;
 }
-[data-theme="dkv"] {
-  --accent: #ff5148; --wash: #fff2ed; --ink: #291714; --midnight: #281514; --glow: #ff8277;
-  --on-accent: #240907; --display: dkv, sans-serif; --radius: 0;
+[data-theme='dkv'] {
+  --accent: #ff5148;
+  --wash: #fff2ed;
+  --ink: #291714;
+  --midnight: #281514;
+  --glow: #ff8277;
+  --on-accent: #240907;
+  --display: dkv, sans-serif;
+  --radius: 0;
 }
-[data-theme="general"] {
-  --accent: #111; --wash: #fff; --ink: #111; --midnight: #090909; --glow: #eee;
-  --on-accent: #fff; --display: general, Georgia, serif; --radius: 0;
+[data-theme='general'] {
+  --accent: #111;
+  --wash: #fff;
+  --ink: #111;
+  --midnight: #090909;
+  --glow: #eee;
+  --on-accent: #fff;
+  --display: general, Georgia, serif;
+  --radius: 0;
 }
-[data-theme="finance"] {
-  --accent: #bd48f9; --wash: #faf3ff; --ink: #23112f; --midnight: #170d20; --glow: #d889ff;
-  --on-accent: #16091c; --display: finance, Georgia, serif; --radius: .35rem;
+[data-theme='finance'] {
+  --accent: #bd48f9;
+  --wash: #faf3ff;
+  --ink: #23112f;
+  --midnight: #170d20;
+  --glow: #d889ff;
+  --on-accent: #16091c;
+  --display: finance, Georgia, serif;
+  --radius: 0.35rem;
 }

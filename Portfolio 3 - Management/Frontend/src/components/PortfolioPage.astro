@@ -15,6 +15,7 @@ interface Props {
 const { language } = Astro.props;
 const { copy, p, projects, skills, experience, contact } = localize(language);
 ---
+
 <Frame language={language} skip={copy.skip}>
   <TopBar language={language} />
   <main id="main" tabindex="-1">
@@ -25,11 +26,17 @@ const { copy, p, projects, skills, experience, contact } = localize(language);
     ) : (
       <section id="home" class="ops-hero split-hero">
         <div class="ops-statement hero-copy">
-          <p class="home-demo-role">{p.role}</p><h1>{p.name}</h1><p class="ops-line">{p.headline}</p>
+          <p class="home-demo-role">{p.role}</p>
+          <h1>{p.name}</h1>
+          <p class="ops-line">{p.headline}</p>
           <p class="ops-intro">{p.intro}</p>
           <CvLink href={p.cvUrl} />
         </div>
-        <div class="ops-graphic" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ops-graphic" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
       </section>
     )}
     <AboutSection language={language} />

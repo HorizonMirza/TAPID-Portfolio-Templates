@@ -1,0 +1,10 @@
+# Hasil build dan dependensi
+node_modules/
+dist/
+.astro/
+_site/
+Tests/.output/
+package-lock.json
+
+# Aset jadi
+Portfolio */Frontend/public/

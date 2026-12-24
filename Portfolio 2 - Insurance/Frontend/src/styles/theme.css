@@ -1,5 +1,6 @@
 :root {
-  --body: 'DM Sans', sans-serif; --control-radius: 1.2rem;
+  --body: 'DM Sans', sans-serif;
+  --control-radius: 1.2rem;
   --clover: #32a85a;
   --bg: color-mix(in srgb, var(--clover) 7%, white);
   --surface: color-mix(in srgb, var(--clover) 3%, white);
@@ -7,12 +8,14 @@
   --line: color-mix(in srgb, var(--clover) 71%, #809583);
   --ink: color-mix(in srgb, var(--clover) 14%, #102019);
   --muted: color-mix(in srgb, var(--clover) 20%, #263e31);
-  --green: var(--custom-light, var(--clover)); --green-ink: var(--custom-ink-light, #0c1910);
+  --green: var(--custom-light, var(--clover));
+  --green-ink: var(--custom-ink-light, #0c1910);
   --deep: color-mix(in srgb, var(--clover) 35%, #101f18);
   --focus: color-mix(in srgb, var(--clover) 37%, #16241b);
-  --button: var(--green); --button-ink: var(--green-ink);
+  --button: var(--green);
+  --button-ink: var(--green-ink);
 }
-:root[data-mode="dark"] {
+:root[data-mode='dark'] {
   --bg: color-mix(in srgb, var(--clover) 10%, #0e1914);
   --surface: color-mix(in srgb, var(--clover) 16%, #142019);
   --subtle: color-mix(in srgb, var(--clover) 33%, #13221a);
@@ -22,12 +25,45 @@
   --green: var(--custom-dark, color-mix(in srgb, var(--clover) 63%, white));
   --green-ink: var(--custom-ink-dark, #0c1910);
   --focus: var(--green);
-  --button: var(--green); --button-ink: var(--green-ink);
+  --button: var(--green);
+  --button-ink: var(--green-ink);
 }
-.risk-hero { --hero-left: .96fr; --hero-right: 1.04fr; background: var(--surface); }
-.risk-intro { display: flex; align-self: stretch; flex-direction: column; justify-content: center; background: var(--subtle); }
-.risk-intro h1 { font-size: clamp(2.85rem, 6.15vw, 7.2rem); line-height: .98; letter-spacing: -.075em; margin: .62rem 0 .92rem; }
-.risk-line { font-size: clamp(1.25rem, 2.1vw, 1.95rem); line-height: 1.18; font-weight: 650; margin-bottom: .75rem; }
-.risk-intro .action { align-self: start; border-radius: 2rem; background: var(--button); color: var(--button-ink); margin-top: 1.3rem; }
-.risk-hero figcaption { border-radius: 1rem; background: var(--deep); }
-h2 { font-size: clamp(1.95rem, 3.55vw, 3.2rem); letter-spacing: -.06em; }
+.risk-hero {
+  --hero-left: 0.96fr;
+  --hero-right: 1.04fr;
+  background: var(--surface);
+}
+.risk-intro {
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--subtle);
+}
+.risk-intro h1 {
+  font-size: clamp(2.85rem, 6.15vw, 7.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+  margin: 0.62rem 0 0.92rem;
+}
+.risk-line {
+  font-size: clamp(1.25rem, 2.1vw, 1.95rem);
+  line-height: 1.18;
+  font-weight: 650;
+  margin-bottom: 0.75rem;
+}
+.risk-intro .action {
+  align-self: start;
+  border-radius: 2rem;
+  background: var(--button);
+  color: var(--button-ink);
+  margin-top: 1.3rem;
+}
+.risk-hero figcaption {
+  border-radius: 1rem;
+  background: var(--deep);
+}
+h2 {
+  font-size: clamp(1.95rem, 3.55vw, 3.2rem);
+  letter-spacing: -0.06em;
+}

@@ -1,11 +1,13 @@
 @media screen and (prefers-reduced-motion: no-preference) {
-  [data-scroll-reveal]:not(:focus-within) { opacity: 0; }
+  [data-scroll-reveal]:not(:focus-within) {
+    opacity: 0;
+  }
 }
 
 /* Keep the loading placeholder within the image's reserved space. */
 
 [data-loading-media][data-skeleton]::after,
-.controls .language[aria-busy="true"]::after {
+.controls .language[aria-busy='true']::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -18,8 +20,10 @@
   background: color-mix(in srgb, var(--surface) 83%, var(--button));
 }
 
-.controls .language[aria-busy="true"] { cursor: progress; }
-.controls .language[aria-busy="true"]::after {
+.controls .language[aria-busy='true'] {
+  cursor: progress;
+}
+.controls .language[aria-busy='true']::after {
   z-index: -1;
   background: var(--control-hover);
 }
@@ -30,44 +34,73 @@
   outline-offset: 3px;
 }
 
-.project-preview-card { outline: 2px solid transparent; }
-.project-preview-card:focus-within { outline-color: var(--focus); }
+.project-preview-card {
+  outline: 2px solid transparent;
+}
+.project-preview-card:focus-within {
+  outline-color: var(--focus);
+}
 
 .footer-channel:focus-visible {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--focus) 65%, transparent);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .project-preview-card:hover { outline-color: var(--focus); }
+  .project-preview-card:hover {
+    outline-color: var(--focus);
+  }
   .footer-channel:hover {
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--focus) 60%, transparent);
   }
 }
 
 @keyframes tapid-shimmer {
-  from { background-position: 140% 0; }
-  to { background-position: -60% 0; }
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is([data-loading-media][data-skeleton], .controls .language[aria-busy="true"])::after {
-    background-image: linear-gradient(105deg, transparent 32%, color-mix(in srgb, var(--ink) 17%, transparent) 50%, transparent 68%);
+  :is([data-loading-media][data-skeleton], .controls .language[aria-busy='true'])::after {
+    background-image: linear-gradient(
+      105deg,
+      transparent 32%,
+      color-mix(in srgb, var(--ink) 17%, transparent) 50%,
+      transparent 68%
+    );
     background-size: 250% 100%;
     background-position: 140% 0;
-    animation: tapid-shimmer 1.25s .12s ease-in-out infinite;
+    animation: tapid-shimmer 1.25s 0.12s ease-in-out infinite;
   }
 
   :is(button, .home-cv[href], .project-link):not(:disabled, .control) {
-    transition: translate .2s ease, scale .16s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
+    transition:
+      translate 0.2s ease,
+      scale 0.16s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
   }
 
   :is(button, .home-cv[href], .project-link, .footer-channel):not(:disabled, .control):active {
     translate: 0 1px;
-    scale: .97;
+    scale: 0.97;
   }
 
-  .project-preview-card { transition: translate .2s ease, outline-color .2s ease; }
-  .footer-channel { transition: translate .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .project-preview-card {
+    transition:
+      translate 0.2s ease,
+      outline-color 0.2s ease;
+  }
+  .footer-channel {
+    transition:
+      translate 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
 
   @media (hover: hover) and (pointer: fine) {
     :is(button, .home-cv[href], .project-link):not(:disabled, .control):hover:not(:active) {
@@ -81,12 +114,21 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  ::view-transition-group(root) { animation-duration: .26s; }
-  ::view-transition { pointer-events: none; }
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.26s;
+  }
+  ::view-transition {
+    pointer-events: none;
+  }
 
   .mode-color-fade :is(body, .tapbar, .tapbar-inner, main > section, footer) {
-    transition: background-color .24s ease, border-color .24s ease, color .24s ease;
+    transition:
+      background-color 0.24s ease,
+      border-color 0.24s ease,
+      color 0.24s ease;
   }
 }
 
@@ -95,10 +137,10 @@
   z-index: 12;
   inset: auto var(--page-gutter) 1rem auto;
   max-inline-size: calc(100% - var(--page-gutter) * 2);
-  padding: .65rem 1rem;
+  padding: 0.65rem 1rem;
   border: 1px solid var(--line);
-  border-radius: .35rem;
+  border-radius: 0.35rem;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 .35rem 1.1rem #0002;
+  box-shadow: 0 0.35rem 1.1rem #0002;
 }

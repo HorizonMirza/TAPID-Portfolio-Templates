@@ -4,7 +4,8 @@ const icons = {
   about: 'M17 7a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',
   projects: 'M8 6 3 12l5 6m8-12 5 6-5 6m-2-14-4 16',
   skills: 'M9 3H4v5h5zM20 3h-5v5h5zM9 16H4v5h5zM20 16h-5v5h5zM6.5 8v8m11-8v8',
-  experience: 'M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M5 7h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm-2 5a22 22 0 0 0 18 0m-9 1v2',
+  experience:
+    'M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M5 7h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm-2 5a22 22 0 0 0 18 0m-9 1v2',
   contact: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-2 2 9 7 9-7',
 };
 
@@ -18,8 +19,17 @@ const { label, links } = Astro.props;
 <nav class="mobile-nav" aria-label={label}>
   {links.map(({ id, href, name }) => (
     <a href={href} aria-label={name} title={name}>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <path d={icons[id]} />
       </svg>
     </a>

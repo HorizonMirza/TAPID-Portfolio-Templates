@@ -15,6 +15,7 @@ interface Props {
 const { language } = Astro.props;
 const { copy, p, projects, skills, experience, contact } = localize(language);
 ---
+
 <Frame language={language} skip={copy.skip}>
   <TopBar language={language} />
   <main id="main" tabindex="-1">
@@ -33,10 +34,29 @@ const { copy, p, projects, skills, experience, contact } = localize(language);
             <CvLink href={p.cvUrl} />
           </div>
           <figure class="terminal" aria-hidden="true">
-            <figcaption><span class="lights"><i></i><i></i><i></i></span> portfolio.json</figcaption>
-            <div class="console"><b>{'{'}</b><span><i>"name"</i>: <em>{JSON.stringify(p.name)}</em>,</span><span><i>"focus"</i>: [</span>
-              {skills.slice(0, 3).map((skill) => <span class="indent"><em>{JSON.stringify(skill)}</em>,</span>)}
-              <span>]</span><b>{'}'}</b>
+            <figcaption>
+              <span class="lights">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>{' '}
+              portfolio.json
+            </figcaption>
+            <div class="console">
+              <b>{'{'}</b>
+              <span>
+                <i>"name"</i>: <em>{JSON.stringify(p.name)}</em>,
+              </span>
+              <span>
+                <i>"focus"</i>: [
+              </span>
+              {skills.slice(0, 3).map((skill) => (
+                <span class="indent">
+                  <em>{JSON.stringify(skill)}</em>,
+                </span>
+              ))}
+              <span>]</span>
+              <b>{'}'}</b>
             </div>
             <div class="terminal-footer">{p.location}</div>
           </figure>

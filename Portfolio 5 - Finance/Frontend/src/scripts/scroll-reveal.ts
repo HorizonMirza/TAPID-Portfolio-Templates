@@ -15,9 +15,11 @@ export function initializeScrollReveal(signal: AbortSignal) {
   if (signal.aborted || reducedMotion.matches) return;
 
   const viewportHeight = root.clientHeight;
-  const pending = new Set([...document.querySelectorAll<HTMLElement>(revealTargets)].filter((target) =>
-    target.getClientRects().length > 0 && target.getBoundingClientRect().top >= viewportHeight
-  ));
+  const pending = new Set(
+    [...document.querySelectorAll<HTMLElement>(revealTargets)].filter(
+      (target) => target.getClientRects().length > 0 && target.getBoundingClientRect().top >= viewportHeight,
+    ),
+  );
   if (!pending.size) return;
 
   const running = new Map<HTMLElement, ReturnType<typeof reveal>>();
@@ -31,7 +33,10 @@ export function initializeScrollReveal(signal: AbortSignal) {
       if (!isIntersecting || !(target instanceof HTMLElement) || !pending.has(target)) continue;
       show(target);
       if (reducedMotion.matches || target.matches(':focus-within')) continue;
-      running.set(target, reveal(target, () => running.delete(target)));
+      running.set(
+        target,
+        reveal(target, () => running.delete(target)),
+      );
     }
   });
 
@@ -41,17 +46,21 @@ export function initializeScrollReveal(signal: AbortSignal) {
   }
 
   // Keyboard focus must never land on content that is still hidden.
-  document.addEventListener('focusin', ({ target: focused }) => {
-    if (!(focused instanceof Node)) return;
-    for (const target of pending) {
-      if (target.contains(focused)) show(target);
-    }
-    for (const [target, animation] of running) {
-      if (!target.contains(focused)) continue;
-      animation.cancel();
-      running.delete(target);
-    }
-  }, { signal });
+  document.addEventListener(
+    'focusin',
+    ({ target: focused }) => {
+      if (!(focused instanceof Node)) return;
+      for (const target of pending) {
+        if (target.contains(focused)) show(target);
+      }
+      for (const [target, animation] of running) {
+        if (!target.contains(focused)) continue;
+        animation.cancel();
+        running.delete(target);
+      }
+    },
+    { signal },
+  );
 
   const reset = () => {
     observer.disconnect();
@@ -61,7 +70,11 @@ export function initializeScrollReveal(signal: AbortSignal) {
     running.clear();
   };
   signal.addEventListener('abort', reset, { once: true });
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) reset();
-  }, { signal });
+  reducedMotion.addEventListener(
+    'change',
+    () => {
+      if (reducedMotion.matches) reset();
+    },
+    { signal },
+  );
 }

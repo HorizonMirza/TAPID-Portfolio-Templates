@@ -4,17 +4,24 @@ import MobileNav from './MobileNav.astro';
 import { localize, type Language } from '../../portfolio';
 import '../../styles/topbar.css';
 
-interface Props { language: Language }
+interface Props {
+  language: Language;
+}
 const { language } = Astro.props;
 const { copy, p, nav } = localize(language);
 ---
+
 <header class="tapbar tapbar-management" data-skin="line" data-links="solid">
   <div class="tapbar-inner" data-motion="stretch">
     <a class="tapbar-brand" href="#home">
       <strong>{p.name}</strong>
     </a>
     <nav class="tapbar-desktop" aria-label={copy.navigation}>
-      {nav.map((item) => <a href={item.href}><span class="tapbar-label">{item.name}</span></a>)}
+      {nav.map((item) => (
+        <a href={item.href}>
+          <span class="tapbar-label">{item.name}</span>
+        </a>
+      ))}
     </nav>
     <div class="tapbar-tools">
       <Controls language={language} />

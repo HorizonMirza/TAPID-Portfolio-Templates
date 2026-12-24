@@ -11,7 +11,10 @@
     "cvUrl": null,
     "portrait": {
       "src": "/media/home-portrait.webp",
-      "alt": { "id": "Rania mengenakan blazer ungu tua di meja kerja", "en": "Rania in a deep plum blazer at her work table" }
+      "alt": {
+        "id": "Rania mengenakan blazer ungu tua di meja kerja",
+        "en": "Rania in a deep plum blazer at her work table"
+      }
     }
   },
   "about": {

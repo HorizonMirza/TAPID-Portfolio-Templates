@@ -1,10 +1,30 @@
-#skills.skill-previews { scroll-margin-block-start: 0; border-block-start: 1px solid var(--line); background: var(--button); }
-.skill-previews [hidden] { display: none !important; }
-.skill-stage { padding-block: var(--section-space); }
-.skill-stage-head { margin-block-end: var(--heading-space); }
-.skill-previews #skills-title { font: 780 var(--section-heading-size)/1 var(--body); letter-spacing: -.055em; }
-.skill-content, .skill-list { min-inline-size: 0; }
-.skill-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+#skills.skill-previews {
+  scroll-margin-block-start: 0;
+  border-block-start: 1px solid var(--line);
+  background: var(--button);
+}
+.skill-previews [hidden] {
+  display: none !important;
+}
+.skill-stage {
+  padding-block: var(--section-space);
+}
+.skill-stage-head {
+  margin-block-end: var(--heading-space);
+}
+.skill-previews #skills-title {
+  font: 780 var(--section-heading-size)/1 var(--body);
+  letter-spacing: -0.055em;
+}
+.skill-content,
+.skill-list {
+  min-inline-size: 0;
+}
+.skill-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
 .skill-list > li {
   display: flex;
   align-items: end;
@@ -16,23 +36,43 @@
 }
 
 /* One skill per band, set as large as the line allows. */
-#skills.skill-previews { overflow: clip; border-block-start: 0; color: var(--button-ink); }
-.skill-list { grid-template-columns: minmax(0, 1fr); gap: 0; margin-inline: calc(var(--page-gutter) * -1); }
+#skills.skill-previews {
+  overflow: clip;
+  border-block-start: 0;
+  color: var(--button-ink);
+}
+.skill-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-inline: calc(var(--page-gutter) * -1);
+}
 .skill-list > li {
-  padding: .06em var(--page-gutter) .14em;
+  padding: 0.06em var(--page-gutter) 0.14em;
   font-size: clamp(2.1rem, 7.6vw, 8rem);
   font-weight: 800;
-  letter-spacing: -.065em;
+  letter-spacing: -0.065em;
   line-height: 1.02;
 }
-.skill-list > li:nth-child(odd) { background: var(--button-ink); color: var(--button); }
+.skill-list > li:nth-child(odd) {
+  background: var(--button-ink);
+  color: var(--button);
+}
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .skill-list > li { animation: skill-slide linear both; animation-timeline: view(); }
-    .skill-list > li:nth-child(even) { --slide: 3vw; }
+    .skill-list > li {
+      animation: skill-slide linear both;
+      animation-timeline: view();
+    }
+    .skill-list > li:nth-child(even) {
+      --slide: 3vw;
+    }
     @keyframes skill-slide {
-      from { text-indent: var(--slide, 0); }
-      to { text-indent: 0; }
+      from {
+        text-indent: var(--slide, 0);
+      }
+      to {
+        text-indent: 0;
+      }
     }
   }
 }

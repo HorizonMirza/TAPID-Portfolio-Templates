@@ -1,13 +1,45 @@
-#experience.experience-demos { scroll-margin-block-start: 0; padding-block: 0; border-block-start: 1px solid var(--line); background: var(--bg); }
-.experience-stage { padding-block: var(--section-space); }
-.experience-stage-heading { margin-block-end: var(--heading-space); }
-.experience-demos #experience-title { font: 700 var(--section-heading-size)/1 var(--body); letter-spacing: -.05em; }
-.experience-content, .experience-records, .experience-entry { min-inline-size: 0; }
-.experience-entry { overflow-wrap: anywhere; }
-.experience-entry h3 { font: 700 clamp(1.5rem, 2.3vw, 2.4rem)/1.08 var(--body); letter-spacing: -.05em; }
-.experience-period { color: var(--muted); font-size: clamp(1rem, 1.2vw, 1.15rem); font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
-.experience-org { font-weight: 700; }
-.experience-description { max-inline-size: 60ch; color: var(--muted); }
+#experience.experience-demos {
+  scroll-margin-block-start: 0;
+  padding-block: 0;
+  border-block-start: 1px solid var(--line);
+  background: var(--bg);
+}
+.experience-stage {
+  padding-block: var(--section-space);
+}
+.experience-stage-heading {
+  margin-block-end: var(--heading-space);
+}
+.experience-demos #experience-title {
+  font: 700 var(--section-heading-size)/1 var(--body);
+  letter-spacing: -0.05em;
+}
+.experience-content,
+.experience-records,
+.experience-entry {
+  min-inline-size: 0;
+}
+.experience-entry {
+  overflow-wrap: anywhere;
+}
+.experience-entry h3 {
+  font: 700 clamp(1.5rem, 2.3vw, 2.4rem)/1.08 var(--body);
+  letter-spacing: -0.05em;
+}
+.experience-period {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.experience-org {
+  font-weight: 700;
+}
+.experience-description {
+  max-inline-size: 60ch;
+  color: var(--muted);
+}
 
 /* Dates sit left of the line, roles and details to its right. */
 .experience-entry {
@@ -15,28 +47,54 @@
   padding: 0 0 clamp(2rem, 4vw, 3.75rem) 1.6rem;
   border-inline-start: 2px solid var(--line);
 }
-.experience-entry:last-child { padding-block-end: 0; }
+.experience-entry:last-child {
+  padding-block-end: 0;
+}
 .experience-entry::before {
   position: absolute;
-  inset: .3rem auto auto -.5rem;
-  inline-size: .875rem;
-  block-size: .875rem;
+  inset: 0.3rem auto auto -0.5rem;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
   border: 3px solid var(--bg);
   border-radius: 50%;
   outline: 2px solid var(--focus);
   background: var(--focus);
   content: '';
 }
-.experience-entry h3 { margin-block-start: .35rem; }
-.experience-org { margin-block: .35rem .75rem; }
+.experience-entry h3 {
+  margin-block-start: 0.35rem;
+}
+.experience-org {
+  margin-block: 0.35rem 0.75rem;
+}
 @media (min-width: 45rem) {
-  .experience-records { --date: clamp(9rem, 18vw, 19rem); }
-  .experience-entry { margin-inline-start: var(--date); padding-inline-start: clamp(2rem, 3.5vw, 4rem); }
-  .experience-entry .experience-period { position: absolute; inset: 0 auto auto calc(var(--date) * -1); inline-size: calc(var(--date) - 1.5rem); }
-  .experience-entry h3 { margin-block-start: -.1em; }
+  .experience-records {
+    --date: clamp(9rem, 18vw, 19rem);
+  }
+  .experience-entry {
+    margin-inline-start: var(--date);
+    padding-inline-start: clamp(2rem, 3.5vw, 4rem);
+  }
+  .experience-entry .experience-period {
+    position: absolute;
+    inset: 0 auto auto calc(var(--date) * -1);
+    inline-size: calc(var(--date) - 1.5rem);
+  }
+  .experience-entry h3 {
+    margin-block-start: -0.1em;
+  }
 }
 @media (min-width: 64rem) {
-  .experience-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 5rem); }
-  .experience-org { grid-column: 1; margin-block-end: 0; }
-  .experience-description { grid-area: 1 / 2 / span 2; }
+  .experience-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 5rem);
+  }
+  .experience-org {
+    grid-column: 1;
+    margin-block-end: 0;
+  }
+  .experience-description {
+    grid-area: 1 / 2 / span 2;
+  }
 }

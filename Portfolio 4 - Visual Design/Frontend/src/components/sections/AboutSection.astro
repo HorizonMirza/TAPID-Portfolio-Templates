@@ -2,7 +2,9 @@
 import { localize, type Language } from '../../portfolio';
 import '../../styles/about.css';
 
-interface Props { language: Language }
+interface Props {
+  language: Language;
+}
 const { language } = Astro.props;
 const { about, copy } = localize(language);
 const english = language === 'en';
@@ -14,7 +16,11 @@ const education = about.education;
 const facts = [
   { key: 'university', label: english ? 'University' : 'Universitas', value: education?.university },
   { key: 'major', label: english ? 'Major' : 'Jurusan', value: education?.major?.[language] },
-  { key: 'specialization', label: english ? 'Specialization' : 'Spesialisasi', value: education?.specialization?.[language] },
+  {
+    key: 'specialization',
+    label: english ? 'Specialization' : 'Spesialisasi',
+    value: education?.specialization?.[language],
+  },
   {
     key: 'gpa',
     label: 'GPA',
@@ -23,6 +29,7 @@ const facts = [
   },
 ].filter((fact) => fact.value);
 ---
+
 <section id="about" class="about-section" aria-labelledby="about-title">
   <div class="about-stage">
     <div class="about-intro">
@@ -31,11 +38,18 @@ const facts = [
       </div>
       <p class="about-summary">{about.description}</p>
     </div>
-    {facts.length > 0 && <dl class="about-facts">
-      {facts.map(({ key, label, value, scale }) => <div class="about-fact" data-fact={key}>
-        <dt>{label}</dt>
-        <dd>{value}{scale && <span class="about-scale"> / {scale}</span>}</dd>
-      </div>)}
-    </dl>}
+    {facts.length > 0 && (
+      <dl class="about-facts">
+        {facts.map(({ key, label, value, scale }) => (
+          <div class="about-fact" data-fact={key}>
+            <dt>{label}</dt>
+            <dd>
+              {value}
+              {scale && <span class="about-scale"> / {scale}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )}
   </div>
 </section>

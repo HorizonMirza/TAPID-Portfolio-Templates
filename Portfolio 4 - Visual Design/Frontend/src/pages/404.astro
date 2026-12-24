@@ -6,6 +6,7 @@ import '../styles/theme.css';
 
 const { profile, settings } = portfolio;
 ---
+
 <!doctype html>
 <html lang="en" data-default-mode={settings.defaultMode}>
   <head>
@@ -17,36 +18,48 @@ const { profile, settings } = portfolio;
     <script is:inline>
       const root = document.documentElement;
       let mode = root.dataset.defaultMode;
-      try { mode = localStorage.getItem('tapid-color-mode') || mode; } catch {}
+      try {
+        mode = localStorage.getItem('tapid-color-mode') || mode;
+      } catch {}
       const preference = matchMedia('(prefers-color-scheme: dark)');
       const applyMode = () => {
         root.dataset.mode = ['light', 'dark'].includes(mode) ? mode : preference.matches ? 'dark' : 'light';
       };
       applyMode();
       preference.addEventListener('change', applyMode);
-      document.addEventListener('DOMContentLoaded', () => {
-        const indonesian = document.querySelector('.not-found-id a');
-        const path = new URL(indonesian.href).pathname;
-        if (location.pathname === path.slice(0, -1) || location.pathname.startsWith(path)) {
-          root.lang = 'id';
-          document.title = '404 · Halaman tidak ditemukan';
-        }
-      }, { once: true });
+      document.addEventListener(
+        'DOMContentLoaded',
+        () => {
+          const indonesian = document.querySelector('.not-found-id a');
+          const path = new URL(indonesian.href).pathname;
+          if (location.pathname === path.slice(0, -1) || location.pathname.startsWith(path)) {
+            root.lang = 'id';
+            document.title = '404 · Halaman tidak ditemukan';
+          }
+        },
+        { once: true },
+      );
     </script>
   </head>
   <body>
     <main class="not-found">
       <div>
-        <div class="not-found-code" aria-hidden="true">4<span>0</span>4</div>
+        <div class="not-found-code" aria-hidden="true">
+          4<span>0</span>4
+        </div>
         <div class="not-found-id">
           <h1>Halaman tidak ditemukan</h1>
           <p>Halaman ini mungkin telah dipindah atau alamatnya keliru.</p>
-          <a href="/id/" aria-label={`Kembali ke portofolio ${profile.name}`}>Kembali ke portofolio <span aria-hidden="true">↗</span></a>
+          <a href="/id/" aria-label={`Kembali ke portofolio ${profile.name}`}>
+            Kembali ke portofolio <span aria-hidden="true">↗</span>
+          </a>
         </div>
         <div class="not-found-en">
           <h1>Page not found</h1>
           <p>This page may have moved, or the address may be incorrect.</p>
-          <a href="/" aria-label={`Return to ${profile.name}'s portfolio`}>Return to portfolio <span aria-hidden="true">↗</span></a>
+          <a href="/" aria-label={`Return to ${profile.name}'s portfolio`}>
+            Return to portfolio <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </main>
@@ -65,31 +78,39 @@ const { profile, settings } = portfolio;
   }
   .not-found-code {
     margin-block-end: clamp(1rem, 3vw, 2rem);
-    font: 760 clamp(6rem, 29vw, 17rem)/.85 var(--not-found-display);
-    letter-spacing: -.015em;
+    font: 760 clamp(6rem, 29vw, 17rem)/0.85 var(--not-found-display);
+    letter-spacing: -0.015em;
     font-variant-numeric: lining-nums tabular-nums;
   }
-  .not-found-code span { color: color-mix(in srgb, var(--button) 76%, var(--ink)); }
+  .not-found-code span {
+    color: color-mix(in srgb, var(--button) 76%, var(--ink));
+  }
   h1 {
     font: 700 clamp(1.75rem, 4.3vw, 3.25rem)/1.08 var(--not-found-display);
-    letter-spacing: -.04em;
-    margin: 0 0 .65rem;
+    letter-spacing: -0.04em;
+    margin: 0 0 0.65rem;
     text-wrap: balance;
   }
-  p { margin: 0 0 1.15rem; }
+  p {
+    margin: 0 0 1.15rem;
+  }
   a {
     display: inline-flex;
     align-items: center;
-    gap: .6rem;
-    padding: .68rem .95rem;
-    border-radius: var(--control-radius, .45rem);
+    gap: 0.6rem;
+    padding: 0.68rem 0.95rem;
+    border-radius: var(--control-radius, 0.45rem);
     color: var(--button-ink);
     background: var(--button);
-    font-size: .9rem;
+    font-size: 0.9rem;
     font-weight: 700;
     text-decoration: none;
   }
-  a:hover { text-decoration: underline; }
-  :global(html[lang="id"]) .not-found-en,
-  :global(html[lang="en"]) .not-found-id { display: none; }
+  a:hover {
+    text-decoration: underline;
+  }
+  :global(html[lang='id']) .not-found-en,
+  :global(html[lang='en']) .not-found-id {
+    display: none;
+  }
 </style>

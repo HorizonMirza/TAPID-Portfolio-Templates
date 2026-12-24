@@ -1,36 +1,88 @@
-#experience.experience-demos { scroll-margin-block-start: 0; padding-block: 0; border-block-start: 1px solid var(--line); background: var(--bg); }
-.experience-stage { padding-block: var(--section-space); }
-.experience-stage-heading { margin-block-end: var(--heading-space); }
-.experience-demos #experience-title { font: 800 var(--section-heading-size)/1 var(--body); letter-spacing: -.06em; }
-.experience-content, .experience-records, .experience-entry { min-inline-size: 0; }
-.experience-entry { overflow-wrap: anywhere; }
-.experience-entry h3 { font: 800 clamp(1.5rem, 2.3vw, 2.4rem)/1.08 var(--body); letter-spacing: -.06em; }
-.experience-period { color: var(--muted); font-size: clamp(1rem, 1.2vw, 1.15rem); font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
-.experience-org { font-weight: 700; }
-.experience-description { max-inline-size: 60ch; color: var(--muted); }
+#experience.experience-demos {
+  scroll-margin-block-start: 0;
+  padding-block: 0;
+  border-block-start: 1px solid var(--line);
+  background: var(--bg);
+}
+.experience-stage {
+  padding-block: var(--section-space);
+}
+.experience-stage-heading {
+  margin-block-end: var(--heading-space);
+}
+.experience-demos #experience-title {
+  font: 800 var(--section-heading-size)/1 var(--body);
+  letter-spacing: -0.06em;
+}
+.experience-content,
+.experience-records,
+.experience-entry {
+  min-inline-size: 0;
+}
+.experience-entry {
+  overflow-wrap: anywhere;
+}
+.experience-entry h3 {
+  font: 800 clamp(1.5rem, 2.3vw, 2.4rem)/1.08 var(--body);
+  letter-spacing: -0.06em;
+}
+.experience-period {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.experience-org {
+  font-weight: 700;
+}
+.experience-description {
+  max-inline-size: 60ch;
+  color: var(--muted);
+}
 
-.experience-accordion { border-block-start: 2px solid var(--ink); }
-.experience-accordion details { border-block-end: 1px solid var(--line); }
-.experience-accordion details[open] { background: color-mix(in srgb, var(--button) 16%, var(--surface)); }
+.experience-accordion {
+  border-block-start: 2px solid var(--ink);
+}
+.experience-accordion details {
+  border-block-end: 1px solid var(--line);
+}
+.experience-accordion details[open] {
+  background: color-mix(in srgb, var(--button) 16%, var(--surface));
+}
 .experience-accordion summary {
   --columns: minmax(0, 1fr) 1.5rem;
   display: grid;
   grid-template-columns: var(--columns);
-  gap: .35rem clamp(1rem, 2.4vw, 2.5rem);
+  gap: 0.35rem clamp(1rem, 2.4vw, 2.5rem);
   align-items: center;
-  padding: 1.1rem clamp(.5rem, 1.2vw, 1.25rem);
+  padding: 1.1rem clamp(0.5rem, 1.2vw, 1.25rem);
   list-style: none;
 }
-.experience-accordion summary::-webkit-details-marker { display: none; }
-.experience-accordion summary strong { grid-column: 1; font: 800 clamp(1.35rem, 2.2vw, 2.2rem)/1.1 var(--body); letter-spacing: -.045em; }
-.experience-accordion summary::after { grid-area: 1 / -2 / span 2; justify-self: end; font-size: 1.75rem; line-height: 1; content: '+'; }
-.experience-accordion details[open] summary::after { content: '−'; }
+.experience-accordion summary::-webkit-details-marker {
+  display: none;
+}
+.experience-accordion summary strong {
+  grid-column: 1;
+  font: 800 clamp(1.35rem, 2.2vw, 2.2rem)/1.1 var(--body);
+  letter-spacing: -0.045em;
+}
+.experience-accordion summary::after {
+  grid-area: 1 / -2 / span 2;
+  justify-self: end;
+  font-size: 1.75rem;
+  line-height: 1;
+  content: '+';
+}
+.experience-accordion details[open] summary::after {
+  content: '−';
+}
 
 /* Each bar spans the years of its role, on a scale shared by every row. */
 .experience-schedule {
   position: relative;
   grid-column: 1;
-  block-size: .9rem;
+  block-size: 0.9rem;
   background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / var(--years)));
 }
 .experience-schedule::before {
@@ -41,33 +93,64 @@
   background: var(--button);
   content: '';
 }
-.experience-accordion-content { display: grid; grid-template-rows: 1fr; overflow: hidden; }
-.experience-accordion-content > div { min-block-size: 0; overflow: hidden; }
-.experience-accordion-content p { margin-inline: clamp(.5rem, 1.2vw, 1.25rem); }
-.experience-accordion-content .experience-description { margin-block: .35rem 1.5rem; }
+.experience-accordion-content {
+  display: grid;
+  grid-template-rows: 1fr;
+  overflow: hidden;
+}
+.experience-accordion-content > div {
+  min-block-size: 0;
+  overflow: hidden;
+}
+.experience-accordion-content p {
+  margin-inline: clamp(0.5rem, 1.2vw, 1.25rem);
+}
+.experience-accordion-content .experience-description {
+  margin-block: 0.35rem 1.5rem;
+}
 @media (min-width: 45rem) {
-  .experience-accordion summary { --columns: 9rem minmax(0, 1fr) minmax(0, 1fr) 1.5rem; min-block-size: clamp(4.5rem, 6.5vw, 6.25rem); }
-  .experience-accordion summary :is(strong, .experience-schedule) { grid-column: auto; }
-  .experience-accordion summary strong:not(:has(+ .experience-schedule)) { grid-column: span 2; }
-  .experience-accordion summary::after { grid-area: 1 / -2; }
-  .experience-schedule { block-size: 1.75rem; }
-  .experience-accordion-content p { margin-inline-start: calc(9rem + clamp(.5rem, 1.2vw, 1.25rem) + clamp(1rem, 2.4vw, 2.5rem)); }
+  .experience-accordion summary {
+    --columns: 9rem minmax(0, 1fr) minmax(0, 1fr) 1.5rem;
+    min-block-size: clamp(4.5rem, 6.5vw, 6.25rem);
+  }
+  .experience-accordion summary :is(strong, .experience-schedule) {
+    grid-column: auto;
+  }
+  .experience-accordion summary strong:not(:has(+ .experience-schedule)) {
+    grid-column: span 2;
+  }
+  .experience-accordion summary::after {
+    grid-area: 1 / -2;
+  }
+  .experience-schedule {
+    block-size: 1.75rem;
+  }
+  .experience-accordion-content p {
+    margin-inline-start: calc(9rem + clamp(0.5rem, 1.2vw, 1.25rem) + clamp(1rem, 2.4vw, 2.5rem));
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .experience-accordion details[open] > .experience-accordion-content { animation: experience-expand .28s ease-out; }
+  .experience-accordion details[open] > .experience-accordion-content {
+    animation: experience-expand 0.28s ease-out;
+  }
   @supports selector(::details-content) and (transition-behavior: allow-discrete) {
     .experience-accordion details::details-content {
       display: grid;
       grid-template-rows: 0fr;
       overflow: clip;
       opacity: 0;
-      transition: grid-template-rows .28s ease-out, opacity .22s ease-out, content-visibility .28s allow-discrete;
+      transition:
+        grid-template-rows 0.28s ease-out,
+        opacity 0.22s ease-out,
+        content-visibility 0.28s allow-discrete;
     }
     .experience-accordion details[open]::details-content {
       grid-template-rows: 1fr;
       opacity: 1;
     }
-    .experience-accordion details[open] > .experience-accordion-content { animation: none; }
+    .experience-accordion details[open] > .experience-accordion-content {
+      animation: none;
+    }
   }
   @supports (animation-timeline: view()) {
     .experience-schedule::before {
@@ -79,9 +162,17 @@
   }
 }
 @keyframes experience-expand {
-  from { grid-template-rows: 0fr; opacity: 0; }
-  to { grid-template-rows: 1fr; opacity: 1; }
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
 }
 @keyframes schedule-fill {
-  from { transform: scaleX(0); }
+  from {
+    transform: scaleX(0);
+  }
 }
