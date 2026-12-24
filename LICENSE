@@ -1,22 +1,6 @@
 Copyright (c) 2026 Muhammad Mirza Wirya. All rights reserved.
 
-This repository is public for viewing only. No permission is granted to copy,
-modify, distribute, sell, or use any part of it, including the source code,
-designs, documentation, and images, without prior written permission from the
-copyright holder. Rights that GitHub's Terms of Service give to GitHub users
-are not affected.
+This repository is public for viewing only. Copying, modifying, distributing, or
+using any part of it requires prior written permission from the copyright holder.
 
-Sites delivered to TAP.ID clients are covered by the agreement made with each
-client.
-
-Third-party materials remain under their own terms:
-
-- Fonts in "Portfolio */Frontend/public/fonts/" are licensed under the SIL Open
-  Font License 1.1. See OFL.txt in each folder.
-- npm packages are licensed by their respective authors.
-- Brand names and logos in "Portfolio */Frontend/public/brands/" are trademarks
-  of their respective owners.
-
-THIS REPOSITORY IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED. THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY CLAIM OR DAMAGES ARISING
-FROM ITS USE.
+Fonts, npm packages, and brand logos remain under their owners' licenses.

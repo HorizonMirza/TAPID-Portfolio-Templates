@@ -15,7 +15,7 @@ Untuk melihat satu tema, buka folder `Frontend` miliknya lalu jalankan `npm run 
 
 ## Mengubah
 
-1. Baca [AGENTS.md](../AGENTS.md) dan dokumen yang terkait.
+1. Baca [CLAUDE.md](../CLAUDE.md) dan dokumen yang terkait.
 2. Ubah file yang perlu saja.
 3. Bila mengubah file bersama, salin ke keenam tema.
 4. Bila mengubah tampilan, perbarui gambar di manual Word lalu ekspor ulang PDF-nya.

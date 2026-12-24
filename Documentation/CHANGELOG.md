@@ -8,6 +8,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan
 
 - Folder `Tests` dan tes browser otomatis.
 - `SECURITY.md`.
+- `AGENTS.md` di folder utama. Isinya digabung ke `CLAUDE.md`.
 
 ### Diubah
 
