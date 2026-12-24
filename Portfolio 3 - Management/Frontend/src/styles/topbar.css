@@ -1,4 +1,6 @@
-.tapbar-management { --top-font: var(--body); }
+.tapbar-management {
+  --top-font: var(--body);
+}
 
 /* Share the header's surface and edge with the adjacent touch navigation. */
 :is(.tapbar, .tapbar + .mobile-nav) {
@@ -6,7 +8,8 @@
   --tapbar-border: var(--line);
   --tapbar-border-width: 1px;
 }
-.tapbar[data-skin="line"], .tapbar[data-skin="line"] + .mobile-nav {
+.tapbar[data-skin='line'],
+.tapbar[data-skin='line'] + .mobile-nav {
   --tapbar-border: var(--ink);
   --tapbar-border-width: 2px;
 }
@@ -27,8 +30,8 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-areas: 'brand links tools';
   align-items: center;
-  column-gap: clamp(.45rem, 1.35vw, 1.45rem);
-  padding: .38rem var(--page-gutter);
+  column-gap: clamp(0.45rem, 1.35vw, 1.45rem);
+  padding: 0.38rem var(--page-gutter);
   background: var(--tapbar-background);
 }
 .tapbar-brand {
@@ -38,19 +41,22 @@
   display: flex;
   align-items: center;
   justify-self: start;
-  padding-inline: .2rem;
-  font: 700 clamp(.98rem, 1.65vw, 1.28rem)/1.1 var(--top-font);
-  letter-spacing: -.035em;
+  padding-inline: 0.2rem;
+  font: 700 clamp(0.98rem, 1.65vw, 1.28rem)/1.1 var(--top-font);
+  letter-spacing: -0.035em;
   text-decoration: none;
 }
-.tapbar-brand:focus-visible, .tapbar-desktop a:focus-visible { outline-color: var(--ink); }
+.tapbar-brand:focus-visible,
+.tapbar-desktop a:focus-visible {
+  outline-color: var(--ink);
+}
 .tapbar-desktop {
   grid-area: links;
   display: flex;
   flex-wrap: wrap;
   justify-self: center;
   justify-content: center;
-  gap: .15rem .34rem;
+  gap: 0.15rem 0.34rem;
   min-width: 0;
 }
 .tapbar-desktop a {
@@ -58,9 +64,9 @@
   min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
-  padding: .35rem clamp(.2rem, .64vw, .65rem);
+  padding: 0.35rem clamp(0.2rem, 0.64vw, 0.65rem);
   border: 1px solid transparent;
-  font-size: .91rem;
+  font-size: 0.91rem;
   font-weight: 680;
   line-height: 1.2;
   text-decoration: none;
@@ -73,25 +79,25 @@
   display: flex;
   align-items: center;
   justify-self: end;
-  gap: .38rem;
+  gap: 0.38rem;
 }
 .mobile-nav {
   display: none;
   position: fixed;
   z-index: 10;
-  --nav-inset-start: max(.75rem, env(safe-area-inset-left, 0px));
-  --nav-inset-end: max(.75rem, env(safe-area-inset-right, 0px));
+  --nav-inset-start: max(0.75rem, env(safe-area-inset-left, 0px));
+  --nav-inset-end: max(0.75rem, env(safe-area-inset-right, 0px));
   inset-inline: var(--nav-inset-start) var(--nav-inset-end);
-  inset-block-end: calc(.75rem + env(safe-area-inset-bottom, 0px));
+  inset-block-end: calc(0.75rem + env(safe-area-inset-bottom, 0px));
   inline-size: min(30rem, calc(100% - var(--nav-inset-start) - var(--nav-inset-end)));
   margin-inline: auto;
-  gap: .16rem;
-  padding: .4rem;
+  gap: 0.16rem;
+  padding: 0.4rem;
   border: var(--tapbar-border-width) solid var(--tapbar-border);
   border-radius: 999px;
   color: var(--ink);
   background: var(--tapbar-background);
-  box-shadow: 0 .45rem 1.25rem rgb(0 0 0 / 20%);
+  box-shadow: 0 0.45rem 1.25rem rgb(0 0 0 / 20%);
 }
 
 .mobile-nav a {
@@ -109,11 +115,13 @@
   inline-size: clamp(1.65rem, 7vw, 1.9rem);
   block-size: auto;
 }
-.mobile-nav a:focus-visible { outline-offset: -2px; }
-.mobile-nav a[aria-current="location"] {
+.mobile-nav a:focus-visible {
+  outline-offset: -2px;
+}
+.mobile-nav a[aria-current='location'] {
   background: color-mix(in srgb, var(--focus) 14%, transparent);
 }
-.mobile-nav a[aria-current="location"]::before {
+.mobile-nav a[aria-current='location']::before {
   position: absolute;
   inset: 2px 0 auto;
   inline-size: 1.4rem;
@@ -134,15 +142,17 @@
 .tapbar nav a::after {
   content: '';
   position: absolute;
-  inset: auto .5rem .28rem;
+  inset: auto 0.5rem 0.28rem;
   height: 2px;
   background: var(--focus);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform .2s ease;
+  transition: transform 0.2s ease;
 }
 
-.tapbar nav a[aria-current="location"]::after { transform: scaleX(1); }
+.tapbar nav a[aria-current='location']::after {
+  transform: scaleX(1);
+}
 
 .tapbar::after {
   content: '';
@@ -152,7 +162,7 @@
   background: var(--focus);
   transform: scaleX(var(--section-progress, 0));
   transform-origin: left;
-  opacity: .56;
+  opacity: 0.56;
   pointer-events: none;
 }
 
@@ -161,35 +171,58 @@
     --mobile-nav-space: calc(6.25rem + env(safe-area-inset-bottom, 0px));
     scroll-padding-block-end: var(--mobile-nav-space);
   }
-  body:has(> .mobile-nav) { padding-block-end: var(--mobile-nav-space); }
+  body:has(> .mobile-nav) {
+    padding-block-end: var(--mobile-nav-space);
+  }
   .tapbar .tapbar-inner {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: 'brand tools';
     min-height: 4.1rem;
   }
-  .tapbar .tapbar-desktop { display: none; }
-  .mobile-nav { display: flex; }
+  .tapbar .tapbar-desktop {
+    display: none;
+  }
+  .mobile-nav {
+    display: flex;
+  }
 }
 @media (max-width: 33rem) {
-  .tapbar-tools, .tapbar-tools .controls { gap: .24rem; }
+  .tapbar-tools,
+  .tapbar-tools .controls {
+    gap: 0.24rem;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .tapbar-label {
     display: inline-block;
     translate: 0 0;
-    transition: translate .2s ease;
+    transition: translate 0.2s ease;
   }
-  .tapbar nav a:focus-visible > .tapbar-label { translate: 0 -2px; }
+  .tapbar nav a:focus-visible > .tapbar-label {
+    translate: 0 -2px;
+  }
 
-  .tapbar-inner { animation-duration: 300ms; animation-timing-function: cubic-bezier(.22,.72,.22,1); }
-  .tapbar-inner[data-motion="stretch"] { animation-name: topbar-stretch; }
+  .tapbar-inner {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(0.22, 0.72, 0.22, 1);
+  }
+  .tapbar-inner[data-motion='stretch'] {
+    animation-name: topbar-stretch;
+  }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .tapbar nav a:hover > .tapbar-label { translate: 0 -2px; }
+  .tapbar nav a:hover > .tapbar-label {
+    translate: 0 -2px;
+  }
 }
 @keyframes topbar-stretch {
-  from { transform: scaleX(.91); opacity: .55; }
+  from {
+    transform: scaleX(0.91);
+    opacity: 0.55;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tapbar nav a::after { transition: none; }
+  .tapbar nav a::after {
+    transition: none;
+  }
 }

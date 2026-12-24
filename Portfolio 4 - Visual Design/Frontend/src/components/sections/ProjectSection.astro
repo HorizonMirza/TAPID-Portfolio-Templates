@@ -3,7 +3,9 @@ import { localize, type Language } from '../../portfolio';
 import '../../styles/projects.css';
 import '../../styles/project-image.css';
 
-interface Props { language: Language }
+interface Props {
+  language: Language;
+}
 const { language } = Astro.props;
 const { copy, projects } = localize(language);
 const english = language === 'en';
@@ -11,6 +13,7 @@ const projectPicker = english ? 'Choose a project' : 'Pilih proyek';
 const enlarge = english ? 'Enlarge image' : 'Perbesar gambar';
 const close = english ? 'Close' : 'Tutup';
 ---
+
 <section id="projects" class="project-previews" data-project-section aria-labelledby="work-title">
   <div id="project-preview-stage" class="project-preview-stage wrap">
     <header class="project-preview-title">
@@ -19,7 +22,12 @@ const close = english ? 'Close' : 'Tutup';
     <div class="project-preview-showcase">
       <div class="project-preview-tabs" role="group" aria-label={projectPicker} hidden>
         {projects.map((project, index) => (
-          <button type="button" data-project-tab={index} aria-pressed={index === 0} aria-controls={`project-preview-item-${index}`}>
+          <button
+            type="button"
+            data-project-tab={index}
+            aria-pressed={index === 0}
+            aria-controls={`project-preview-item-${index}`}
+          >
             {project.title}
           </button>
         ))}
@@ -27,22 +35,34 @@ const close = english ? 'Close' : 'Tutup';
       <ol class="project-preview-items" id="project-preview-items">
         {projects.map((project, index) => (
           <li id={`project-preview-item-${index}`} data-project-card>
-            <article class="project-preview-card" data-project-image-card={project.image ? "" : undefined}>
-              {project.image
-                ? <figure class="project-preview-art" data-loading-media>
-                    <a class="project-image-open" href={project.image.src} data-project-image={project.title}
-                       aria-label={`${enlarge}: ${project.title}`}>
-                      <img src={project.image.src} alt={project.image.alt} loading="lazy" />
-                    </a>
-                  </figure>
-                : <div class="project-preview-art project-preview-graphic" data-graphic={index % 3} aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>}
+            <article class="project-preview-card" data-project-image-card={project.image ? '' : undefined}>
+              {project.image ? (
+                <figure class="project-preview-art" data-loading-media>
+                  <a
+                    class="project-image-open"
+                    href={project.image.src}
+                    data-project-image={project.title}
+                    aria-label={`${enlarge}: ${project.title}`}
+                  >
+                    <img src={project.image.src} alt={project.image.alt} loading="lazy" />
+                  </a>
+                </figure>
+              ) : (
+                <div class="project-preview-art project-preview-graphic" data-graphic={index % 3} aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              )}
               <div class="project-preview-copy">
                 <p class="project-preview-category">{project.category}</p>
                 <h3>{project.title}</h3>
                 <p class="project-preview-description">{project.description}</p>
-                {project.href && <a class="project-link" href={project.href} aria-label={`${copy.viewProject}: ${project.title}`}>{copy.viewProject}</a>}
+                {project.href && (
+                  <a class="project-link" href={project.href} aria-label={`${copy.viewProject}: ${project.title}`}>
+                    {copy.viewProject}
+                  </a>
+                )}
               </div>
             </article>
           </li>
@@ -51,19 +71,24 @@ const close = english ? 'Close' : 'Tutup';
     </div>
     {!projects.length && <p>{english ? 'No projects yet.' : 'Belum ada proyek.'}</p>}
   </div>
-  {projects.some(({ image }) => image) && <dialog class="project-image-dialog" data-project-image-dialog
-          aria-labelledby="project-image-heading">
-    <div class="project-image-panel">
-      <header>
-        <h2 id="project-image-heading" data-project-image-heading></h2>
-        <form method="dialog"><button type="submit" aria-label={close} autofocus>×</button></form>
-      </header>
-      <img data-project-image-full alt="" />
-      <p data-project-image-error role="status" hidden>
-        {english ? 'The image could not be loaded.' : 'Gambar tidak berhasil dimuat.'}
-      </p>
-    </div>
-  </dialog>}
+  {projects.some(({ image }) => image) && (
+    <dialog class="project-image-dialog" data-project-image-dialog aria-labelledby="project-image-heading">
+      <div class="project-image-panel">
+        <header>
+          <h2 id="project-image-heading" data-project-image-heading></h2>
+          <form method="dialog">
+            <button type="submit" aria-label={close} autofocus>
+              ×
+            </button>
+          </form>
+        </header>
+        <img data-project-image-full alt="" />
+        <p data-project-image-error role="status" hidden>
+          {english ? 'The image could not be loaded.' : 'Gambar tidak berhasil dimuat.'}
+        </p>
+      </div>
+    </dialog>
+  )}
 </section>
 
 <script>
@@ -87,13 +112,17 @@ const close = english ? 'Close' : 'Tutup';
 
       function showProject(index) {
         activeTab = index;
-        cards.forEach((card, position) => { card.hidden = position !== index; });
+        cards.forEach((card, position) => {
+          card.hidden = position !== index;
+        });
         buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
       }
 
       tabs.hidden = cards.length < 2;
       showProject(activeTab);
-      buttons.forEach((button) => button.addEventListener('click', () => showProject(Number(button.dataset.projectTab)), { signal }));
+      buttons.forEach((button) =>
+        button.addEventListener('click', () => showProject(Number(button.dataset.projectTab)), { signal }),
+      );
     }
 
     initializeProjectTabs();

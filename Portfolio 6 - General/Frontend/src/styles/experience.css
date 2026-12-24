@@ -1,20 +1,71 @@
-#experience.experience-demos { scroll-margin-block-start: 0; padding-block: 0; border-block-start: 1px solid var(--line); background: var(--bg); }
-.experience-stage { padding-block: var(--section-space); }
-.experience-stage-heading { margin-block-end: var(--heading-space); }
-.experience-demos #experience-title { font: 600 var(--section-heading-size)/1 var(--serif); letter-spacing: -.035em; }
-.experience-content, .experience-records, .experience-entry { min-inline-size: 0; }
-.experience-entry { overflow-wrap: anywhere; }
-.experience-entry h3 { font: 600 clamp(1.5rem, 2.3vw, 2.4rem)/1.08 var(--serif); letter-spacing: -.035em; }
-.experience-period { color: var(--muted); font-size: clamp(1rem, 1.2vw, 1.15rem); font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
-.experience-org { font-weight: 700; }
-.experience-description { max-inline-size: 60ch; color: var(--muted); }
+#experience.experience-demos {
+  scroll-margin-block-start: 0;
+  padding-block: 0;
+  border-block-start: 1px solid var(--line);
+  background: var(--bg);
+}
+.experience-stage {
+  padding-block: var(--section-space);
+}
+.experience-stage-heading {
+  margin-block-end: var(--heading-space);
+}
+.experience-demos #experience-title {
+  font: 600 var(--section-heading-size)/1 var(--serif);
+  letter-spacing: -0.035em;
+}
+.experience-content,
+.experience-records,
+.experience-entry {
+  min-inline-size: 0;
+}
+.experience-entry {
+  overflow-wrap: anywhere;
+}
+.experience-entry h3 {
+  font: 600 clamp(1.5rem, 2.3vw, 2.4rem)/1.08 var(--serif);
+  letter-spacing: -0.035em;
+}
+.experience-period {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.experience-org {
+  font-weight: 700;
+}
+.experience-description {
+  max-inline-size: 60ch;
+  color: var(--muted);
+}
 
 /* The heading stays in the margin while the roles scroll past. */
-.experience-entry { padding-block: clamp(1.5rem, 2.8vw, 3rem); border-block-start: 1px solid var(--ink); }
-.experience-entry h3 { margin-block: .35rem .5rem; font-size: clamp(1.75rem, 3.4vw, 3.5rem); }
-.experience-description { margin-block-start: .6rem; }
+.experience-entry {
+  padding-block: clamp(1.5rem, 2.8vw, 3rem);
+  border-block-start: 1px solid var(--ink);
+}
+.experience-entry h3 {
+  margin-block: 0.35rem 0.5rem;
+  font-size: clamp(1.75rem, 3.4vw, 3.5rem);
+}
+.experience-description {
+  margin-block-start: 0.6rem;
+}
 @media (min-width: 64rem) {
-  .experience-stage { display: grid; grid-template-columns: minmax(0, .34fr) minmax(0, .66fr); gap: clamp(1rem, 2vw, 2rem); }
-  .experience-stage-heading { position: sticky; inset-block-start: calc(var(--topbar-height) + 2rem); align-self: start; margin: 0; }
-  .experience-entry:last-child { padding-block-end: 0; }
+  .experience-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+  .experience-stage-heading {
+    position: sticky;
+    inset-block-start: calc(var(--topbar-height) + 2rem);
+    align-self: start;
+    margin: 0;
+  }
+  .experience-entry:last-child {
+    padding-block-end: 0;
+  }
 }

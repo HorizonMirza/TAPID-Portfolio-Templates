@@ -1,10 +1,30 @@
-#skills.skill-previews { scroll-margin-block-start: 0; border-block-start: 1px solid var(--line); background: var(--bg); }
-.skill-previews [hidden] { display: none !important; }
-.skill-stage { padding-block: var(--section-space); }
-.skill-stage-head { margin-block-end: var(--heading-space); }
-.skill-previews #skills-title { font: 600 var(--section-heading-size)/1 var(--serif); letter-spacing: -.035em; }
-.skill-content, .skill-list { min-inline-size: 0; }
-.skill-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+#skills.skill-previews {
+  scroll-margin-block-start: 0;
+  border-block-start: 1px solid var(--line);
+  background: var(--bg);
+}
+.skill-previews [hidden] {
+  display: none !important;
+}
+.skill-stage {
+  padding-block: var(--section-space);
+}
+.skill-stage-head {
+  margin-block-end: var(--heading-space);
+}
+.skill-previews #skills-title {
+  font: 600 var(--section-heading-size)/1 var(--serif);
+  letter-spacing: -0.035em;
+}
+.skill-content,
+.skill-list {
+  min-inline-size: 0;
+}
+.skill-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
 .skill-list > li {
   display: flex;
   align-items: end;
@@ -15,14 +35,16 @@
   overflow-wrap: anywhere;
 }
 
-.skill-list { gap: 0 clamp(1.25rem, 4vw, 4.5rem); }
+.skill-list {
+  gap: 0 clamp(1.25rem, 4vw, 4.5rem);
+}
 .skill-list > li {
   align-items: baseline;
-  padding: .55em 0 .6em;
+  padding: 0.55em 0 0.6em;
   border-block-end: 1px solid var(--ink);
   font-family: var(--serif);
   font-size: clamp(1.25rem, 3vw, 3.1rem);
   font-weight: 500;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
   line-height: 1.1;
 }

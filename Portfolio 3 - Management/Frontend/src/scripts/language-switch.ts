@@ -28,10 +28,12 @@ function readPage(source: Document): LanguagePage {
   body.querySelectorAll('script').forEach((script) => script.remove());
   return {
     title: source.title,
-    metadata: new Map([...source.head.querySelectorAll(metadataSelector)].map((element) => [
-      metadataName(element),
-      element.getAttribute('content') ?? element.getAttribute('href'),
-    ])),
+    metadata: new Map(
+      [...source.head.querySelectorAll(metadataSelector)].map((element) => [
+        metadataName(element),
+        element.getAttribute('content') ?? element.getAttribute('href'),
+      ]),
+    ),
     body,
   };
 }
@@ -64,9 +66,7 @@ function rememberReadingPosition(): ReadingPosition {
 
 function restoreReadingPosition({ hash, offset, y }: ReadingPosition) {
   const box = sectionFor(hash)?.getBoundingClientRect();
-  const top = box
-    ? window.scrollY + box.top - barBottom() + Math.min(offset, Math.max(0, box.height - 24))
-    : y;
+  const top = box ? window.scrollY + box.top - barBottom() + Math.min(offset, Math.max(0, box.height - 24)) : y;
   window.scrollTo({ top, behavior: 'instant' });
 }
 
@@ -81,7 +81,7 @@ function updateMetadata(page: LanguagePage) {
 function copyOpenDetails(body: HTMLElement) {
   for (const panel of body.querySelectorAll<HTMLDetailsElement>('details[data-language-details]')) {
     const current = document.querySelector<HTMLDetailsElement>(
-      `details[data-language-details="${panel.dataset.languageDetails}"]`
+      `details[data-language-details="${panel.dataset.languageDetails}"]`,
     );
     if (current) panel.open = current.open;
   }
@@ -109,9 +109,7 @@ async function changeLanguage(target: URL, language: string, initializePage: () 
     const linkFocused = document.activeElement === link;
     const page = await loadPage(target, language, signal);
     if (signal.aborted) return;
-    const position = fromHistory
-      ? { hash: target.hash || '#home', offset: 0, y: 0 }
-      : rememberReadingPosition();
+    const position = fromHistory ? { hash: target.hash || '#home', offset: 0, y: 0 } : rememberReadingPosition();
     const address = new URL(target);
     if (!fromHistory) {
       const atStart = position.hash === '#home' && position.y === 0 && !location.hash;
@@ -137,7 +135,7 @@ async function changeLanguage(target: URL, language: string, initializePage: () 
     } else {
       update();
       if (!reducedMotion.matches) {
-        document.querySelector('#main')?.animate([{ opacity: .8 }, { opacity: 1 }], 180);
+        document.querySelector('#main')?.animate([{ opacity: 0.8 }, { opacity: 1 }], 180);
       }
     }
   } catch {
@@ -151,8 +149,9 @@ async function changeLanguage(target: URL, language: string, initializePage: () 
 }
 
 function languageFromAddress() {
-  return [...document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')]
-    .find((link) => new URL(link.href).pathname === location.pathname)?.hreflang;
+  return [...document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')].find(
+    (link) => new URL(link.href).pathname === location.pathname,
+  )?.hreflang;
 }
 
 /** Swaps the page body between languages without losing the reading position. */

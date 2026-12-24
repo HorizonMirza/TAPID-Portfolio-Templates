@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: .42rem;
+  gap: 0.42rem;
 }
 .controls .control {
   position: relative;
@@ -15,37 +15,73 @@
   min-block-size: 2.75rem;
   display: inline-grid;
   place-items: center;
-  padding: .24rem .48rem;
+  padding: 0.24rem 0.48rem;
   border: 1px solid var(--control-line);
-  border-radius: .82rem;
+  border-radius: 0.82rem;
   color: var(--control-ink);
   background: var(--control-surface);
-  font: 750 .86rem/1 system-ui, sans-serif;
-  letter-spacing: .06em;
+  font:
+    750 0.86rem/1 system-ui,
+    sans-serif;
+  letter-spacing: 0.06em;
   text-decoration: none;
-  transition: background-color .22s ease, border-color .22s ease, color .22s ease;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
 }
-.controls .control:is(:hover, :active) { border-color: var(--focus); background: var(--control-hover); }
-.controls .control:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.controls .control:is(:hover, :active) {
+  border-color: var(--focus);
+  background: var(--control-hover);
+}
+.controls .control:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
 /* Center the capitals themselves, whatever system font the visitor has. */
-.controls .control-label { margin-inline-end: -.06em; text-box: trim-both cap alphabetic; }
+.controls .control-label {
+  margin-inline-end: -0.06em;
+  text-box: trim-both cap alphabetic;
+}
 .controls .control-glyph {
   grid-area: 1 / 1;
   position: relative;
   inline-size: 1.18rem;
   block-size: 1.18rem;
-  transition: opacity .24s ease, transform .32s cubic-bezier(.22,.7,.24,1);
+  transition:
+    opacity 0.24s ease,
+    transform 0.32s cubic-bezier(0.22, 0.7, 0.24, 1);
 }
-.controls .control-sun { opacity: 0; transform: translateY(.28rem) rotate(-32deg) scale(.82); }
-.controls .control-sun::before, .controls .control-sun::after { content: ''; position: absolute; border-radius: 50%; }
-.controls .control-sun::before { inset: .31rem; border: 1.5px solid currentColor; }
+.controls .control-sun {
+  opacity: 0;
+  transform: translateY(0.28rem) rotate(-32deg) scale(0.82);
+}
+.controls .control-sun::before,
+.controls .control-sun::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+.controls .control-sun::before {
+  inset: 0.31rem;
+  border: 1.5px solid currentColor;
+}
 .controls .control-sun::after {
   inset: 0;
   background: repeating-conic-gradient(from -4deg, currentColor 0deg 8deg, transparent 8deg 45deg);
   mask: radial-gradient(circle, transparent 0 52%, #000 55% 69%, transparent 72%);
 }
-:where([data-mode="dark"]) .controls .control-moon { opacity: 0; transform: translateY(-.28rem) rotate(32deg) scale(.82); }
-:where([data-mode="dark"]) .controls .control-sun { opacity: 1; transform: none; }
+:where([data-mode='dark']) .controls .control-moon {
+  opacity: 0;
+  transform: translateY(-0.28rem) rotate(32deg) scale(0.82);
+}
+:where([data-mode='dark']) .controls .control-sun {
+  opacity: 1;
+  transform: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .controls .control, .controls .control-glyph { transition: none; }
+  .controls .control,
+  .controls .control-glyph {
+    transition: none;
+  }
 }

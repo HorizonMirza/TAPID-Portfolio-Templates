@@ -5,8 +5,11 @@ interface Props {
 
 const { href } = Astro.props;
 ---
+
 {href && (
-  <a class="home-cv" href={href} target="_blank" rel="noopener noreferrer">Resume CV</a>
+  <a class="home-cv" href={href} target="_blank" rel="noopener noreferrer">
+    Resume CV
+  </a>
 )}
 
 <style>
@@ -15,9 +18,9 @@ const { href } = Astro.props;
     align-items: center;
     min-block-size: 3.25rem;
     margin-block-start: clamp(1.25rem, 2.2vw, 2.25rem);
-    padding: .6rem 1.5rem;
+    padding: 0.6rem 1.5rem;
     border: 1px solid currentColor;
-    border-radius: var(--control-radius, .5rem);
+    border-radius: var(--control-radius, 0.5rem);
     background: var(--cv-surface, transparent);
     color: var(--cv-ink, inherit);
     font: inherit;
@@ -26,7 +29,9 @@ const { href } = Astro.props;
   }
   a.home-cv:hover {
     text-decoration: underline;
-    text-underline-offset: .25em;
+    text-underline-offset: 0.25em;
   }
-  a.home-cv:focus-visible { outline-color: var(--stage-ink, currentColor); }
+  a.home-cv:focus-visible {
+    outline-color: var(--stage-ink, currentColor);
+  }
 </style>

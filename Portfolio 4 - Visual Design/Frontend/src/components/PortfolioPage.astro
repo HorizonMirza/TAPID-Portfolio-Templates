@@ -16,6 +16,7 @@ const { language } = Astro.props;
 const { copy, p, projects, skills, experience, contact } = localize(language);
 const heroImage = projects.find((project) => project.image)?.image;
 ---
+
 <Frame language={language} skip={copy.skip}>
   <TopBar language={language} />
   <main id="main" tabindex="-1">
@@ -34,11 +35,19 @@ const heroImage = projects.find((project) => project.image)?.image;
         </div>
         <div class="studio-split split-hero">
           <div class="studio-intro hero-copy">
-            <p class="studio-line">{p.headline}</p><p>{p.intro}</p>
+            <p class="studio-line">{p.headline}</p>
+            <p>{p.intro}</p>
             <CvLink href={p.cvUrl} />
           </div>
-          {heroImage ? <figure class="studio-portrait hero-media"><img class="profile-image" src={heroImage.src} alt={heroImage.alt} fetchpriority="high" /></figure> :
-            <div class="paper-fold hero-media" aria-hidden="true"><span></span></div>}
+          {heroImage ? (
+            <figure class="studio-portrait hero-media">
+              <img class="profile-image" src={heroImage.src} alt={heroImage.alt} fetchpriority="high" />
+            </figure>
+          ) : (
+            <div class="paper-fold hero-media" aria-hidden="true">
+              <span></span>
+            </div>
+          )}
         </div>
       </section>
     )}

@@ -16,9 +16,9 @@ export function initializeSectionNavigation(signal: AbortSignal) {
   if (!topbar) return;
   root.setAttribute('data-section-navigation', '');
 
-  const links = [...document.querySelectorAll<HTMLAnchorElement>(
-    '.tapbar-desktop a[href^="#"], .mobile-nav a[href^="#"]'
-  )];
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>('.tapbar-desktop a[href^="#"], .mobile-nav a[href^="#"]'),
+  ];
   const sections = new Map<string, HTMLElement>();
   for (const link of links) {
     const section = document.getElementById(link.hash.slice(1));
@@ -58,7 +58,7 @@ export function initializeSectionNavigation(signal: AbortSignal) {
   const updateSection = () => {
     const viewport = root.clientHeight;
     const topbarHeight = topbar.offsetHeight;
-    const readingLine = topbarHeight + Math.max(24, (viewport - topbarHeight) * .22);
+    const readingLine = topbarHeight + Math.max(24, (viewport - topbarHeight) * 0.22);
     const atBottom = window.scrollY > 0 && window.scrollY + viewport >= root.scrollHeight - 2;
     if (landing && Math.abs(window.scrollY - landing.y) > 2) landing = undefined;
     const current = landing?.hash ?? findCurrentSection(readingLine, atBottom);
@@ -93,14 +93,14 @@ export function initializeSectionNavigation(signal: AbortSignal) {
       landing = { hash, y: window.scrollY };
       updateSection();
       if (!reducedMotion.matches && distance > 2) {
-        arrivalAnimation = target.animate([{ opacity: .92 }, { opacity: 1 }], { duration: 140, easing: 'ease-out' });
+        arrivalAnimation = target.animate([{ opacity: 0.92 }, { opacity: 1 }], { duration: 140, easing: 'ease-out' });
       }
     };
     if (reducedMotion.matches || distance <= 2) {
       finish();
       return;
     }
-    cancelScroll = scrollToPosition(top, Math.min(330, 165 + distance * .055), finish);
+    cancelScroll = scrollToPosition(top, Math.min(330, 165 + distance * 0.055), finish);
   };
 
   const syncHistory = () => {
@@ -110,48 +110,68 @@ export function initializeSectionNavigation(signal: AbortSignal) {
     updateSection();
   };
 
-  window.addEventListener('scroll', () => {
-    scrollFrame ??= requestAnimationFrame(() => {
-      scrollFrame = undefined;
-      updateSection();
-    });
-  }, { passive: true, signal });
+  window.addEventListener(
+    'scroll',
+    () => {
+      scrollFrame ??= requestAnimationFrame(() => {
+        scrollFrame = undefined;
+        updateSection();
+      });
+    },
+    { passive: true, signal },
+  );
   window.addEventListener('wheel', stopNavigation, { passive: true, signal });
   window.addEventListener('touchstart', stopNavigation, { passive: true, signal });
-  window.addEventListener('keydown', (event) => {
-    if (scrollKeys.includes(event.key)) stopNavigation();
-  }, { signal });
+  window.addEventListener(
+    'keydown',
+    (event) => {
+      if (scrollKeys.includes(event.key)) stopNavigation();
+    },
+    { signal },
+  );
   window.addEventListener('resize', updateTopbarHeight, { signal });
   window.addEventListener('popstate', syncHistory, { signal });
   window.addEventListener('hashchange', syncHistory, { signal });
 
-  document.addEventListener('click', (event) => {
-    if (!isPlainClick(event)) return;
-    const link = closestTo<HTMLAnchorElement>(event, 'a[href^="#"]');
-    if (!link?.closest('.tapbar-desktop, .mobile-nav, .tapbar-brand')) return;
-    const target = sections.get(link.hash);
-    if (!target) return;
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!isPlainClick(event)) return;
+      const link = closestTo<HTMLAnchorElement>(event, 'a[href^="#"]');
+      if (!link?.closest('.tapbar-desktop, .mobile-nav, .tapbar-brand')) return;
+      const target = sections.get(link.hash);
+      if (!target) return;
 
-    if (location.hash !== link.hash) {
-      try { history.pushState(history.state, '', link.hash); } catch { return; }
-    }
-    event.preventDefault();
-    // Keyboard activation also moves focus to the section.
-    if (event.detail === 0) {
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-    }
-    navigateToSection(link.hash, target);
-  }, { signal });
+      if (location.hash !== link.hash) {
+        try {
+          history.pushState(history.state, '', link.hash);
+        } catch {
+          return;
+        }
+      }
+      event.preventDefault();
+      // Keyboard activation also moves focus to the section.
+      if (event.detail === 0) {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+      navigateToSection(link.hash, target);
+    },
+    { signal },
+  );
 
   updateTopbarHeight();
   const observer = new ResizeObserver(updateTopbarHeight);
   observer.observe(topbar);
 
-  signal.addEventListener('abort', () => {
-    observer.disconnect();
-    stopNavigation();
-    if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame);
-    arrivalAnimation?.cancel();
-  }, { once: true });
+  signal.addEventListener(
+    'abort',
+    () => {
+      observer.disconnect();
+      stopNavigation();
+      if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame);
+      arrivalAnimation?.cancel();
+    },
+    { once: true },
+  );
 }

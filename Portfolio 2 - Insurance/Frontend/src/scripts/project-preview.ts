@@ -48,28 +48,44 @@ function openPreview(link: HTMLAnchorElement, dialog: HTMLDialogElement) {
   image.alt = link.querySelector('img')?.alt ?? '';
   image.hidden = false;
   message.hidden = true;
-  image.addEventListener('error', () => {
-    image.hidden = true;
-    message.hidden = false;
-  }, { once: true, signal });
+  image.addEventListener(
+    'error',
+    () => {
+      image.hidden = true;
+      message.hidden = false;
+    },
+    { once: true, signal },
+  );
 
   dialog.addEventListener('submit', interceptClose, { signal });
   dialog.addEventListener('cancel', interceptClose, { signal });
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) void closePreview();
-  }, { signal });
-  dialog.addEventListener('close', () => {
-    events.abort();
-    clearAnimation();
-    dialog.removeAttribute('data-closing');
-    image.removeAttribute('src');
-    if (link.isConnected) link.focus({ preventScroll: true });
-  }, { once: true });
-  reducedMotion.addEventListener('change', () => {
-    if (!reducedMotion.matches || !dialog.open) return;
-    if (dialog.hasAttribute('data-closing')) dialog.close();
-    else clearAnimation();
-  }, { signal });
+  dialog.addEventListener(
+    'click',
+    (event) => {
+      if (event.target === dialog) void closePreview();
+    },
+    { signal },
+  );
+  dialog.addEventListener(
+    'close',
+    () => {
+      events.abort();
+      clearAnimation();
+      dialog.removeAttribute('data-closing');
+      image.removeAttribute('src');
+      if (link.isConnected) link.focus({ preventScroll: true });
+    },
+    { once: true },
+  );
+  reducedMotion.addEventListener(
+    'change',
+    () => {
+      if (!reducedMotion.matches || !dialog.open) return;
+      if (dialog.hasAttribute('data-closing')) dialog.close();
+      else clearAnimation();
+    },
+    { signal },
+  );
 
   dialog.showModal();
   if (!reducedMotion.matches) animation = animatePreview(dialog, true);
@@ -80,7 +96,8 @@ function openPreview(link: HTMLAnchorElement, dialog: HTMLDialogElement) {
 document.addEventListener('click', (event) => {
   if (!isPlainClick(event)) return;
   const link = findImageLink(event);
-  const dialog = link?.closest('[data-project-section]')
+  const dialog = link
+    ?.closest('[data-project-section]')
     ?.querySelector<HTMLDialogElement>('[data-project-image-dialog]');
   if (!link || !dialog) return;
   event.preventDefault();

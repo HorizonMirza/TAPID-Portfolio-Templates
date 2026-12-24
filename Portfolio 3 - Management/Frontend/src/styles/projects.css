@@ -6,15 +6,29 @@
   border-block-start: 1px solid var(--line);
   background: var(--surface);
 }
-.project-previews [hidden] { display: none !important; }
-.project-preview-stage { padding-block: var(--section-space); }
-.project-preview-title { margin-block-end: var(--heading-space); }
+.project-previews [hidden] {
+  display: none !important;
+}
+.project-preview-stage {
+  padding-block: var(--section-space);
+}
+.project-preview-title {
+  margin-block-end: var(--heading-space);
+}
 .project-preview-title h2 {
   font: 800 var(--section-heading-size)/1 var(--project-display);
-  letter-spacing: -.06em;
+  letter-spacing: -0.06em;
 }
-.project-preview-showcase, .project-preview-items, .project-preview-items > li { min-inline-size: 0; }
-.project-preview-items { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--project-gap); }
+.project-preview-showcase,
+.project-preview-items,
+.project-preview-items > li {
+  min-inline-size: 0;
+}
+.project-preview-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--project-gap);
+}
 .project-preview-card {
   block-size: 100%;
   overflow: hidden;
@@ -22,13 +36,24 @@
   border-radius: 0;
   background: var(--surface);
 }
-.project-preview-copy { padding: clamp(1.25rem, 2.2vw, 2.25rem); }
+.project-preview-copy {
+  padding: clamp(1.25rem, 2.2vw, 2.25rem);
+}
 .project-preview-copy h3 {
   font: 800 clamp(1.6rem, 2.3vw, 2.4rem)/1.06 var(--project-display);
-  letter-spacing: -.06em;
+  letter-spacing: -0.06em;
 }
-.project-preview-category { margin-block-end: .5rem; color: var(--muted); font-weight: 600; line-height: 1.35; }
-.project-preview-description { max-inline-size: 60ch; margin-block-start: .85rem; color: var(--muted); }
+.project-preview-category {
+  margin-block-end: 0.5rem;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.project-preview-description {
+  max-inline-size: 60ch;
+  margin-block-start: 0.85rem;
+  color: var(--muted);
+}
 .project-preview-art {
   position: relative;
   min-inline-size: 0;
@@ -36,7 +61,10 @@
   overflow: clip;
   background: #f8dc7d;
 }
-.project-preview-art img { inline-size: 100%; block-size: 100%; }
+.project-preview-art img {
+  inline-size: 100%;
+  block-size: 100%;
+}
 
 /* Drawn in place of a missing project image. */
 .project-preview-graphic span {
@@ -47,30 +75,48 @@
   border: 1px solid var(--project-stroke);
   background: var(--project-tint);
 }
-.project-preview-graphic span:nth-child(2) { inset: 30% 12% auto auto; inline-size: 42%; block-size: 52%; background: var(--project-stroke); }
-.project-preview-graphic span:nth-child(3) { inset: 37% auto auto 20%; inline-size: 24%; block-size: 13%; background: var(--button); }
-.project-preview-graphic[data-graphic="1"] span { transform: scaleX(-.92) skewY(-13deg); }
-.project-preview-graphic[data-graphic="2"] span { transform: translateX(12%) scale(.82); }
+.project-preview-graphic span:nth-child(2) {
+  inset: 30% 12% auto auto;
+  inline-size: 42%;
+  block-size: 52%;
+  background: var(--project-stroke);
+}
+.project-preview-graphic span:nth-child(3) {
+  inset: 37% auto auto 20%;
+  inline-size: 24%;
+  block-size: 13%;
+  background: var(--button);
+}
+.project-preview-graphic[data-graphic='1'] span {
+  transform: scaleX(-0.92) skewY(-13deg);
+}
+.project-preview-graphic[data-graphic='2'] span {
+  transform: translateX(12%) scale(0.82);
+}
 
 /* A line on the left links the projects in order. */
 .project-preview-items {
   --rail: clamp(1.25rem, 3.4vw, 3.5rem);
-  margin-inline-start: .4rem;
+  margin-inline-start: 0.4rem;
   padding-inline-start: var(--rail);
   border-inline-start: 2px solid var(--focus);
 }
-.project-preview-items > li { position: relative; }
+.project-preview-items > li {
+  position: relative;
+}
 .project-preview-items > li::before {
   position: absolute;
-  inset: 1.5rem auto auto calc(var(--rail) * -1 - .5rem);
-  inline-size: .9rem;
-  block-size: .9rem;
+  inset: 1.5rem auto auto calc(var(--rail) * -1 - 0.5rem);
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
   border: 2px solid var(--focus);
   border-radius: 0;
   background: var(--button);
   content: '';
 }
-.project-preview-graphic { display: none; }
+.project-preview-graphic {
+  display: none;
+}
 @media (min-width: 45rem) {
   .project-preview-card:has(figure) {
     display: grid;

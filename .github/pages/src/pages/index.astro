@@ -7,51 +7,57 @@ const title = 'TAP.ID Portfolio Templates';
 const description = 'Explore six portfolio templates for TAP.ID.';
 const address = `https://horizonmirza.github.io${base}`;
 ---
+
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content={description}>
-  <meta name="color-scheme" content="light dark">
-  <title>{title}</title>
-  <link rel="canonical" href={address}>
-  <meta property="og:type" content="website">
-  <meta property="og:url" content={address}>
-  <meta property="og:title" content={title}>
-  <meta property="og:description" content={description}>
-  <ThemeFonts />
-  <script is:inline>
-    // Follow the color mode chosen inside a portfolio.
-    try {
-      const mode = localStorage.getItem('tapid-color-mode');
-      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.mode = mode;
-    } catch {}
-  </script>
-</head>
-<body>
-  <main>
-    <header>
-      <h1>{title}</h1>
-    </header>
-    <ul>
-      {portfolios.map(({ slug, theme, name, role }) => (
-        <li>
-          <a href={`${slug}/`} data-theme={slug}>
-            <span class="photo">
-              <img src={`${slug}/media/home-portrait.webp`} alt="" width="640" height="480" />
-            </span>
-            <span class="caption">
-              <strong>{theme}</strong>
-              <span class="arrow" aria-hidden="true">↗</span>
-              <span class="person">{name}<small>{role}</small></span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <link rel="canonical" href={address} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={address} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <ThemeFonts />
+    <script is:inline>
+      // Follow the color mode chosen inside a portfolio.
+      try {
+        const mode = localStorage.getItem('tapid-color-mode');
+        if (mode === 'light' || mode === 'dark') document.documentElement.dataset.mode = mode;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>{title}</h1>
+      </header>
+      <ul>
+        {portfolios.map(({ slug, theme, name, role }) => (
+          <li>
+            <a href={`${slug}/`} data-theme={slug}>
+              <span class="photo">
+                <img src={`${slug}/media/home-portrait.webp`} alt="" width="640" height="480" />
+              </span>
+              <span class="caption">
+                <strong>{theme}</strong>
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+                <span class="person">
+                  {name}
+                  <small>{role}</small>
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </body>
 </html>
 
 <style>
@@ -60,26 +66,38 @@ const address = `https://horizonmirza.github.io${base}`;
     --page: light-dark(#f6f6f4, #121314);
     --text: light-dark(#16181b, #f3f3f1);
   }
-  :root[data-mode="light"] { color-scheme: light; }
-  :root[data-mode="dark"] { color-scheme: dark; }
-  * { box-sizing: border-box; }
+  :root[data-mode='light'] {
+    color-scheme: light;
+  }
+  :root[data-mode='dark'] {
+    color-scheme: dark;
+  }
+  * {
+    box-sizing: border-box;
+  }
   body {
     margin: 0;
     color: var(--text);
     background: var(--page);
-    font: 1rem/1.5 management, system-ui, sans-serif;
+    font:
+      1rem/1.5 management,
+      system-ui,
+      sans-serif;
   }
   main {
     padding: clamp(2.5rem, 6vw, 6rem) max(clamp(1.125rem, 4vw, 4.5rem), calc((100vw - 100rem) / 2));
   }
-  header { container-type: inline-size; margin-block-end: clamp(1.5rem, 4vw, 4rem); }
+  header {
+    container-type: inline-size;
+    margin-block-end: clamp(1.5rem, 4vw, 4rem);
+  }
   h1 {
     margin: 0;
     /* One line that spans the cards at every width. */
     font-size: 8.95cqi;
     font-weight: 800;
     line-height: 1;
-    letter-spacing: -.07em;
+    letter-spacing: -0.07em;
     text-align: center;
     white-space: nowrap;
   }
@@ -87,56 +105,98 @@ const address = `https://horizonmirza.github.io${base}`;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-auto-rows: 1fr;
-    gap: clamp(.75rem, 1.2vw, 1.25rem);
+    gap: clamp(0.75rem, 1.2vw, 1.25rem);
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  li { display: grid; }
+  li {
+    display: grid;
+  }
   a {
     display: grid;
     grid-template-rows: auto 1fr;
     overflow: hidden;
-    border-radius: .45rem;
+    border-radius: 0.45rem;
     color: var(--on-accent);
     background: var(--accent);
     text-decoration: none;
   }
   /* The black card inverts so it stays visible on the dark page. */
-  a[data-theme="general"] {
+  a[data-theme='general'] {
     --accent: light-dark(#111, #eee);
     --on-accent: light-dark(#fff, #111);
   }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
-  .photo { display: block; overflow: hidden; aspect-ratio: 4 / 3; }
-  img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 18%; }
+  a:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 4px;
+  }
+  .photo {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
   .caption {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-content: space-between;
-    gap: clamp(1.25rem, 2.4vw, 2.5rem) .75rem;
+    gap: clamp(1.25rem, 2.4vw, 2.5rem) 0.75rem;
     padding: clamp(1.1rem, 1.7vw, 1.75rem);
   }
   strong {
-    font: 700 clamp(2rem, 3.3vw, 3.5rem)/.98 var(--display);
-    letter-spacing: -.05em;
+    font: 700 clamp(2rem, 3.3vw, 3.5rem)/0.98 var(--display);
+    letter-spacing: -0.05em;
   }
-  .arrow { font-size: 1.75rem; line-height: 1.2; }
-  .person { grid-column: 1 / -1; font-weight: 700; line-height: 1.35; }
-  small { display: block; font-size: 1rem; font-weight: 500; }
+  .arrow {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .person {
+    grid-column: 1 / -1;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  small {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+  }
 
   @media (max-width: 60rem) {
-    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   @media (max-width: 36rem) {
-    ul { grid-template-columns: minmax(0, 1fr); }
-    .photo { aspect-ratio: 16 / 10; }
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .photo {
+      aspect-ratio: 16 / 10;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
-    img { transition: scale .45s cubic-bezier(.22, .75, .25, 1); }
-    .arrow { transition: translate .25s cubic-bezier(.22, .75, .25, 1); }
-    a:is(:hover, :focus-visible) img { scale: 1.035; }
-    a:is(:hover, :focus-visible) .arrow { translate: .15rem -.15rem; }
-    a:active { scale: .985; }
+    img {
+      transition: scale 0.45s cubic-bezier(0.22, 0.75, 0.25, 1);
+    }
+    .arrow {
+      transition: translate 0.25s cubic-bezier(0.22, 0.75, 0.25, 1);
+    }
+    a:is(:hover, :focus-visible) img {
+      scale: 1.035;
+    }
+    a:is(:hover, :focus-visible) .arrow {
+      translate: 0.15rem -0.15rem;
+    }
+    a:active {
+      scale: 0.985;
+    }
   }
 </style>

@@ -1,23 +1,73 @@
 :root {
-  --body: system-ui, sans-serif; --serif: 'Playfair Display', Georgia, serif; --control-radius: 0;
-  --bg: #fff; --ink: #000; --muted: #4a4a4a; --surface: #fff; --subtle: #f2f2f2; --line: #a6a6a6;
-  --emphasis: var(--custom-light, #000); --emphasis-ink: var(--custom-ink-light, #fff); --focus: #000;
-  --button: var(--emphasis); --button-ink: var(--emphasis-ink);
+  --body: system-ui, sans-serif;
+  --serif: 'Playfair Display', Georgia, serif;
+  --control-radius: 0;
+  --bg: #fff;
+  --ink: #000;
+  --muted: #4a4a4a;
+  --surface: #fff;
+  --subtle: #f2f2f2;
+  --line: #a6a6a6;
+  --emphasis: var(--custom-light, #000);
+  --emphasis-ink: var(--custom-ink-light, #fff);
+  --focus: #000;
+  --button: var(--emphasis);
+  --button-ink: var(--emphasis-ink);
 }
-:root[data-mode="dark"] {
-  --bg: #000; --ink: #fff; --muted: #c9c9c9; --surface: #0d0d0d; --subtle: #171717; --line: #646464;
-  --emphasis: var(--custom-dark, #fff); --emphasis-ink: var(--custom-ink-dark, #000); --focus: #fff;
-  --button: var(--emphasis); --button-ink: var(--emphasis-ink);
+:root[data-mode='dark'] {
+  --bg: #000;
+  --ink: #fff;
+  --muted: #c9c9c9;
+  --surface: #0d0d0d;
+  --subtle: #171717;
+  --line: #646464;
+  --emphasis: var(--custom-dark, #fff);
+  --emphasis-ink: var(--custom-ink-dark, #000);
+  --focus: #fff;
+  --button: var(--emphasis);
+  --button-ink: var(--emphasis-ink);
 }
-.folio-hero { --hero-left: .98fr; --hero-right: 1.02fr; grid-template-areas: 'portrait intro'; background: var(--surface); }
-.folio-intro { grid-area: intro; }
-.folio-hero:not(:has(figure)) { grid-template-areas: 'intro'; }
-.folio-hero h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.05em; }
-.folio-hero h1 { font-size: clamp(3.4rem, 8vw, 9rem); line-height: .9; margin: .65rem 0 .9rem; }
-.folio-line { font-size: clamp(1.24rem, 2.65vw, 2.2rem); line-height: 1.25; font-weight: 600; margin-bottom: .58rem; }
-.folio-hero figure { grid-area: portrait; }
+.folio-hero {
+  --hero-left: 0.98fr;
+  --hero-right: 1.02fr;
+  grid-template-areas: 'portrait intro';
+  background: var(--surface);
+}
+.folio-intro {
+  grid-area: intro;
+}
+.folio-hero:not(:has(figure)) {
+  grid-template-areas: 'intro';
+}
+.folio-hero h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.folio-hero h1 {
+  font-size: clamp(3.4rem, 8vw, 9rem);
+  line-height: 0.9;
+  margin: 0.65rem 0 0.9rem;
+}
+.folio-line {
+  font-size: clamp(1.24rem, 2.65vw, 2.2rem);
+  line-height: 1.25;
+  font-weight: 600;
+  margin-bottom: 0.58rem;
+}
+.folio-hero figure {
+  grid-area: portrait;
+}
 @media (max-width: 49rem) {
-  .folio-hero { grid-template-areas: 'intro' 'portrait'; }
+  .folio-hero {
+    grid-template-areas: 'intro' 'portrait';
+  }
 }
-h2 { font-size: clamp(1.95rem, 4.2vw, 3.5rem); }
-h3 { font-size: clamp(1.35rem, 2.4vw, 2rem); }
+h2 {
+  font-size: clamp(1.95rem, 4.2vw, 3.5rem);
+}
+h3 {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+}

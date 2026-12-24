@@ -1,5 +1,9 @@
-[data-project-image-card] { cursor: zoom-in; }
-[data-project-image-card] a.project-link { cursor: pointer; }
+[data-project-image-card] {
+  cursor: zoom-in;
+}
+[data-project-image-card] a.project-link {
+  cursor: pointer;
+}
 
 .project-image-open {
   display: block;
@@ -18,8 +22,12 @@
   inset: 0;
 }
 
-.project-preview-art .project-image-open img { object-fit: contain; }
-.project-image-open:focus-visible { outline-offset: -4px; }
+.project-preview-art .project-image-open img {
+  object-fit: contain;
+}
+.project-image-open:focus-visible {
+  outline-offset: -4px;
+}
 
 .project-image-dialog {
   position: fixed;
@@ -30,7 +38,7 @@
   margin: auto;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: .6rem;
+  border-radius: 0.6rem;
   color: var(--ink);
   background: var(--surface);
 }
@@ -39,22 +47,26 @@
   background: rgb(6 12 24 / 60%);
   backdrop-filter: blur(7px);
 }
-:root:has(.project-image-dialog[open]) { overflow: hidden; }
+:root:has(.project-image-dialog[open]) {
+  overflow: hidden;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   /* scripts/project-preview.ts animates the dialog. Only the backdrop fades here. */
   .project-image-dialog::backdrop {
     opacity: 1;
-    transition: opacity .22s cubic-bezier(.22, .75, .25, 1);
+    transition: opacity 0.22s cubic-bezier(0.22, 0.75, 0.25, 1);
   }
 
   .project-image-dialog[data-closing]::backdrop {
     opacity: 0;
-    transition-duration: .16s;
+    transition-duration: 0.16s;
   }
 
   @starting-style {
-    .project-image-dialog[open]::backdrop { opacity: 0; }
+    .project-image-dialog[open]::backdrop {
+      opacity: 0;
+    }
   }
 }
 
@@ -62,8 +74,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .8rem;
-  padding: .7rem clamp(.75rem, 2vw, 1.3rem);
+  gap: 0.8rem;
+  padding: 0.7rem clamp(0.75rem, 2vw, 1.3rem);
   border-bottom: 1px solid var(--line);
 }
 
@@ -73,7 +85,9 @@
   overflow-wrap: anywhere;
 }
 
-.project-image-panel form { flex: none; }
+.project-image-panel form {
+  flex: none;
+}
 
 .project-image-panel button {
   display: grid;
@@ -89,8 +103,12 @@
   cursor: pointer;
 }
 
-.project-image-panel button:hover { color: var(--focus); }
-.project-image-panel button:focus-visible { outline-offset: -3px; }
+.project-image-panel button:hover {
+  color: var(--focus);
+}
+.project-image-panel button:focus-visible {
+  outline-offset: -3px;
+}
 
 .project-image-panel > img {
   display: block;
@@ -101,4 +119,6 @@
   background: var(--subtle);
 }
 
-.project-image-panel > p { padding: 1rem 1.3rem; }
+.project-image-panel > p {
+  padding: 1rem 1.3rem;
+}

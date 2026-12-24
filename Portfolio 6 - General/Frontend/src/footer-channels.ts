@@ -1,5 +1,5 @@
 export const contactKinds = ['whatsapp', 'email', 'linkedin', 'github', 'instagram', 'linktree', 'website'] as const;
-type ContactKind = typeof contactKinds[number];
+type ContactKind = (typeof contactKinds)[number];
 
 interface ContactLink {
   label: string;
@@ -33,23 +33,26 @@ const platformDomains = {
   'linktr.ee': 'linktree',
 } as const;
 
-export function footerChannels(
-  links: ContactLink[], cvUrl: string | undefined, showResume: boolean,
-): FooterChannel[] {
+export function footerChannels(links: ContactLink[], cvUrl: string | undefined, showResume: boolean): FooterChannel[] {
   const channels = links.map((link): FooterChannel => {
     const address = new URL(link.href);
     const hostname = address.hostname.toLowerCase();
-    const platform = Object.entries(platformDomains).find(([name]) => hostname === name || hostname.endsWith('.' + name));
+    const platform = Object.entries(platformDomains).find(
+      ([name]) => hostname === name || hostname.endsWith('.' + name),
+    );
     const detected = address.protocol === 'mailto:' ? 'email' : platform?.[1];
     const kind = link.kind ?? detected ?? 'website';
     const label = kind === 'website' ? link.label : platformLabels[kind];
-    const phone = kind === 'whatsapp' && platform?.[1] === 'whatsapp'
-      ? address.searchParams.get('phone') ?? (hostname === 'wa.me' ? address.pathname.split('/')[1] : undefined)
-      : undefined;
+    const phone =
+      kind === 'whatsapp' && platform?.[1] === 'whatsapp'
+        ? (address.searchParams.get('phone') ?? (hostname === 'wa.me' ? address.pathname.split('/')[1] : undefined))
+        : undefined;
     const formattedPhone = phone && /^\+?[1-9]\d{6,14}$/.test(phone) ? '+' + phone.replace(/^\+/, '') : undefined;
-    const detail = link.detail ?? (address.protocol === 'mailto:'
-      ? address.pathname
-      : formattedPhone ?? (label !== link.label ? link.label : undefined));
+    const detail =
+      link.detail ??
+      (address.protocol === 'mailto:'
+        ? address.pathname
+        : (formattedPhone ?? (label !== link.label ? link.label : undefined)));
 
     return { kind, label, detail, href: link.href };
   });

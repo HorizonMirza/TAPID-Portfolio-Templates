@@ -1,23 +1,70 @@
 :root {
-  --body: system-ui, sans-serif; --finance-serif: 'Newsreader', Georgia, serif; --control-radius: .35rem;
+  --body: system-ui, sans-serif;
+  --finance-serif: 'Newsreader', Georgia, serif;
+  --control-radius: 0.35rem;
   --reference-purple: #bd48f9;
-  --bg: #faf3ff; --ink: #23112f; --muted: #634774; --surface: #fffbff; --subtle: #f3e0ff; --line: #d6b7e6;
-  --plum: var(--custom-light, var(--reference-purple)); --plum-ink: var(--custom-ink-light, #16091c); --focus: #7e1bb1;
-  --plum-shade: color-mix(in srgb, var(--plum) 12%, #0d0712); --hero-ink: #fff8ff;
-  --button: var(--plum); --button-ink: var(--plum-ink);
-  --inverse: var(--plum-shade); --inverse-ink: var(--hero-ink); --inverse-muted: #eed5fc;
+  --bg: #faf3ff;
+  --ink: #23112f;
+  --muted: #634774;
+  --surface: #fffbff;
+  --subtle: #f3e0ff;
+  --line: #d6b7e6;
+  --plum: var(--custom-light, var(--reference-purple));
+  --plum-ink: var(--custom-ink-light, #16091c);
+  --focus: #7e1bb1;
+  --plum-shade: color-mix(in srgb, var(--plum) 12%, #0d0712);
+  --hero-ink: #fff8ff;
+  --button: var(--plum);
+  --button-ink: var(--plum-ink);
+  --inverse: var(--plum-shade);
+  --inverse-ink: var(--hero-ink);
+  --inverse-muted: #eed5fc;
 }
-:root[data-mode="dark"] {
-  --bg: #0e0813; --ink: #fff6ff; --muted: #d8bde7; --surface: #1b1023; --subtle: #2f1641; --line: #68427a;
-  --plum: var(--custom-dark, var(--reference-purple)); --plum-ink: var(--custom-ink-dark, #16091c); --focus: #e1a4ff;
+:root[data-mode='dark'] {
+  --bg: #0e0813;
+  --ink: #fff6ff;
+  --muted: #d8bde7;
+  --surface: #1b1023;
+  --subtle: #2f1641;
+  --line: #68427a;
+  --plum: var(--custom-dark, var(--reference-purple));
+  --plum-ink: var(--custom-ink-dark, #16091c);
+  --focus: #e1a4ff;
   --plum-shade: color-mix(in srgb, var(--plum) 6%, #0d0712);
-  --button: var(--plum); --button-ink: var(--plum-ink);
+  --button: var(--plum);
+  --button-ink: var(--plum-ink);
 }
-.finance-hero { --hero-left: 1.05fr; --hero-right: .95fr; color: var(--inverse-ink); background: var(--inverse); }
-.finance-hero h1 { font: 500 clamp(3.25rem, 7.25vw, 8.25rem)/.89 var(--finance-serif); letter-spacing: -.055em; margin-block: .75rem .85rem; }
-.finance-intro { color: var(--inverse-muted); }
-.finance-line { font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.19; font-weight: 650; }
-.finance-intro { margin-top: .85rem; }
-h2, h3 { font-family: var(--finance-serif); font-weight: 580; letter-spacing: -.037em; }
-h2 { font-size: clamp(2.15rem, 4.25vw, 4rem); }
-h3 { font-size: clamp(1.4rem, 2.45vw, 2.3rem); }
+.finance-hero {
+  --hero-left: 1.05fr;
+  --hero-right: 0.95fr;
+  color: var(--inverse-ink);
+  background: var(--inverse);
+}
+.finance-hero h1 {
+  font: 500 clamp(3.25rem, 7.25vw, 8.25rem)/0.89 var(--finance-serif);
+  letter-spacing: -0.055em;
+  margin-block: 0.75rem 0.85rem;
+}
+.finance-intro {
+  color: var(--inverse-muted);
+}
+.finance-line {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  line-height: 1.19;
+  font-weight: 650;
+}
+.finance-intro {
+  margin-top: 0.85rem;
+}
+h2,
+h3 {
+  font-family: var(--finance-serif);
+  font-weight: 580;
+  letter-spacing: -0.037em;
+}
+h2 {
+  font-size: clamp(2.15rem, 4.25vw, 4rem);
+}
+h3 {
+  font-size: clamp(1.4rem, 2.45vw, 2.3rem);
+}
