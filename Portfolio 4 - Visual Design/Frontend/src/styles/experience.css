@@ -46,12 +46,14 @@
 [data-layout="organization"] .experience-entry {
   display: grid;
   grid-template-columns: minmax(0, .44fr) minmax(0, .56fr);
+  grid-template-rows: auto auto 1fr;
   column-gap: var(--record-gap);
   background: var(--record-tint);
 }
 [data-layout="organization"] .experience-org {
   grid-area: 1 / 1 / span 2 / 2;
   margin: 0;
+  padding-block-end: .7rem;
   font: 730 clamp(1.6rem, 3.25vw, 3.1rem)/1.05 var(--record-type);
   letter-spacing: -.045em;
 }
@@ -61,7 +63,8 @@
 [data-layout="organization"] .experience-description { grid-row: 2 / span 2; }
 @media (max-width: 37rem) {
   [data-layout="organization"] .experience-entry { display: block; }
-  [data-layout="organization"] .experience-org { margin-block: .45rem .55rem; }
+  [data-layout="organization"] .experience-period { margin-block-end: .4rem; }
+  [data-layout="organization"] .experience-org { margin-block: .45rem .55rem; padding-block-end: 0; }
 }
 
 .experience-demos { --record-radius: 0; }

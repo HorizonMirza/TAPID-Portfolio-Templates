@@ -104,7 +104,7 @@
   grid-template-columns: minmax(8rem, .3fr) minmax(0, .7fr);
   align-items: center;
 }
-[data-layout="timeline"] figure.project-preview-art { align-self: stretch; aspect-ratio: auto; min-block-size: 8rem; }
+[data-layout="timeline"] figure.project-preview-art { align-self: stretch; aspect-ratio: auto; min-block-size: 8rem; background: #f8dc7d; }
 [data-layout="timeline"] .project-preview-art img { object-fit: contain; }
 @media (max-width: 49rem) {
   .project-preview-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
