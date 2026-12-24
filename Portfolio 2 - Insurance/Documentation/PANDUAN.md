@@ -31,6 +31,8 @@ npm run check
 npm run build
 ```
 
+To preview changes on your computer, run `npm run dev`.
+
 In Vercel, use the **Astro** preset, the build command `npm run build`, and the output directory `dist`. Set `TAPID_SITE_URL` to the preferred public HTTPS address for canonical URLs, language links, and social previews. If unset, the build uses the production domain supplied by Vercel when system environment variables are enabled. The profile portrait supplies the social preview image when present.
 
 | Repository contents | Vercel root directory |
@@ -47,4 +49,4 @@ Open `/` for English, `/id/` for Indonesian, and an address that does not exist 
 3. Commit the edits. If your team works through pull requests, merge the changes into the production branch to trigger the Vercel deployment.
 4. Check the deployed site. Update the client’s Linktree separately when a link appears in both places.
 
-[Theme README](../README.md) · [Editing files on GitHub](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files)
+[All six templates](https://github.com/HorizonMirza/TAPID-Portfolio-Templates#portfolio-templates) · [Editing files on GitHub](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files)
