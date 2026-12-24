@@ -35,7 +35,7 @@ git push origin main
    | Node.js Version  | 24.x                                                                         |
 
 3. Isi variabel `TAPID_SITE_URL` dengan alamat HTTPS resmi klien. Alamat ini dipakai untuk canonical, tautan bahasa, dan pratinjau tautan. Bila kosong, build memakai domain produksi dari Vercel.
-4. Terbitkan, lalu selesaikan [daftar periksa serah terima](SERAH_TERIMA.md).
+4. Terbitkan, lalu selesaikan [daftar periksa serah terima](PANDUAN.md#4-periksa-sebelum-serah-terima).
 
 Untuk domain sendiri, tambahkan domain di pengaturan Vercel, ikuti petunjuk DNS-nya, ubah `TAPID_SITE_URL`, lalu terbitkan ulang.
 

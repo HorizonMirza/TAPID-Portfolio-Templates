@@ -1,6 +1,6 @@
 # Panduan Menyiapkan Situs Klien
 
-Panduan ini mengubah jawaban Google Form yang sudah disetujui klien menjadi situs portofolio. Gunakan bersama [daftar periksa serah terima](SERAH_TERIMA.md).
+Panduan ini mengubah jawaban Google Form yang sudah disetujui klien menjadi situs portofolio.
 
 ## 1. Isi konten
 
@@ -58,6 +58,28 @@ npm run build
 
 Untuk melihat hasilnya di komputer, jalankan `npm run dev`.
 
-## 3. Terbitkan dan serahkan
+## 3. Terbitkan
 
-Ikuti [penerbitan situs klien di Vercel](DEPLOYMENT.md#situs-klien-di-vercel), lalu selesaikan [daftar periksa serah terima](SERAH_TERIMA.md).
+Ikuti [penerbitan situs klien di Vercel](DEPLOYMENT.md#situs-klien-di-vercel).
+
+## 4. Periksa sebelum serah terima
+
+**Izin dan konten**
+
+- [ ] Klien setuju nama, foto, kontak, dan proyeknya dipublikasikan.
+- [ ] Klien punya hak atas semua gambar, dan orang lain di dalamnya sudah memberi izin.
+- [ ] `settings.demo` bernilai `false` dan tidak ada konten contoh yang tersisa.
+- [ ] Teks Indonesia dan Inggris terisi dan artinya sama.
+
+**Situs yang sudah terbit**
+
+- [ ] `/` dan `/id/` tampil rapi di HP, tablet, dan laptop, dalam mode terang dan gelap.
+- [ ] Setiap kartu kontak membuka alamat yang benar. WhatsApp dan Linktree dicoba dari HP.
+- [ ] Resume CV terbuka dari browser yang tidak login.
+- [ ] Alamat yang tidak ada menampilkan halaman 404 dengan tautan kembali.
+
+**Penyerahan**
+
+- [ ] Klien punya akses ke repository situsnya dan menerima manual book temanya.
+- [ ] Klien tahu cara mengubah `Frontend/src/portfolio.json`.
+- [ ] Alamat situs sudah ditambahkan ke Linktree klien.
