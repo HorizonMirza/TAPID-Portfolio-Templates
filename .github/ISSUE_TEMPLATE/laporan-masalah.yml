@@ -1,0 +1,33 @@
+name: Laporan masalah
+description: Laporkan tampilan atau fungsi yang tidak semestinya.
+title: '[Masalah] '
+labels: [bug]
+body:
+  - type: dropdown
+    id: tema
+    attributes:
+      label: Tema
+      options: [Galeri, Computer Science, Insurance, Management, Visual Design, Finance, General, Dokumentasi]
+    validations:
+      required: true
+  - type: textarea
+    id: masalah
+    attributes:
+      label: Apa yang terjadi?
+      description: Tulis juga hasil yang Anda harapkan. Lampirkan tangkapan layar bila ada.
+    validations:
+      required: true
+  - type: textarea
+    id: langkah
+    attributes:
+      label: Cara mengulanginya
+      placeholder: |
+        1. Buka ...
+        2. Tekan ...
+    validations:
+      required: true
+  - type: input
+    id: perangkat
+    attributes:
+      label: Perangkat dan browser
+      placeholder: HP Android, Chrome
