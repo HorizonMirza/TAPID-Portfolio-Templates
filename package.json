@@ -1,0 +1,31 @@
+{
+  "name": "tapid-portfolio-templates",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "test:structure": "node --test Tests/structure.test.mjs",
+    "test:build": "node Tests/build.mjs",
+    "test:browser": "playwright test",
+    "test": "npm run format:check && npm run lint && npm run test:structure && npm run test:build && npm run test:browser"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
+  }
+}
