@@ -1,6 +1,6 @@
 # Aturan Repository
 
-Berlaku untuk semua agen AI dan kontributor.
+Berlaku untuk semua agen AI dan kontributor TAP.ID Portfolio Templates.
 
 ## Baca sesuai tugas
 

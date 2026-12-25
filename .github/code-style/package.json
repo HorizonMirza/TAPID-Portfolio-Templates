@@ -1,6 +1,7 @@
 {
   "name": "tapid-code-style",
   "version": "1.0.0",
+  "description": "Prettier and ESLint settings for TAP.ID Portfolio Templates",
   "private": true,
   "type": "module",
   "license": "UNLICENSED",

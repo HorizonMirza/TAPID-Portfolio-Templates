@@ -1,5 +1,7 @@
 # Kebutuhan Produk
 
+Versi 1.0.0, Desember 2026.
+
 ## Tujuan
 
 TAP.ID membutuhkan situs portofolio yang bisa disiapkan cepat untuk klien dari berbagai bidang, tanpa membuat desain dari nol setiap kali. Repository ini menyediakan enam template siap pakai dan satu galeri untuk memilihnya.

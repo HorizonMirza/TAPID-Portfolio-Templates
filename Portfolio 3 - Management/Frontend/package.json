@@ -1,6 +1,7 @@
 {
   "name": "tapid-portfolio-management",
   "version": "1.0.0",
+  "description": "TAP.ID portfolio template: Management",
   "private": true,
   "type": "module",
   "engines": {

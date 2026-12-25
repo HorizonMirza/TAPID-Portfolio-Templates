@@ -1,6 +1,7 @@
 {
   "name": "tapid-portfolio-asuransi",
   "version": "1.0.0",
+  "description": "TAP.ID portfolio template: Insurance",
   "private": true,
   "type": "module",
   "engines": {

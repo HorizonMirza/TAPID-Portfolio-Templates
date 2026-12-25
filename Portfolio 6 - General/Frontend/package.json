@@ -1,6 +1,7 @@
 {
   "name": "tapid-portfolio-general",
   "version": "1.0.0",
+  "description": "TAP.ID portfolio template: General",
   "private": true,
   "type": "module",
   "engines": {

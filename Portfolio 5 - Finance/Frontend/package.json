@@ -1,6 +1,7 @@
 {
   "name": "tapid-portfolio-finance",
   "version": "1.0.0",
+  "description": "TAP.ID portfolio template: Finance",
   "private": true,
   "type": "module",
   "engines": {

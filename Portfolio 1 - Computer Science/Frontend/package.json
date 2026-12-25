@@ -1,6 +1,7 @@
 {
   "name": "tapid-portfolio-teknologi",
   "version": "1.0.0",
+  "description": "TAP.ID portfolio template: Computer Science",
   "private": true,
   "type": "module",
   "engines": {

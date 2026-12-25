@@ -1,6 +1,7 @@
 {
   "name": "tapid-portfolio-dkv",
   "version": "1.0.0",
+  "description": "TAP.ID portfolio template: Visual Design",
   "private": true,
   "type": "module",
   "engines": {

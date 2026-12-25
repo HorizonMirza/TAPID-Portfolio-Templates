@@ -2,7 +2,7 @@
 
 Six Portfolio Templates for TAP.ID.
 
-[![Publish portfolio demos](https://github.com/HorizonMirza/TAPID-Portfolio-Templates/actions/workflows/portfolio-pages.yml/badge.svg?branch=main)](https://github.com/HorizonMirza/TAPID-Portfolio-Templates/actions/workflows/portfolio-pages.yml)
+[![Gallery publishing status](https://github.com/HorizonMirza/TAPID-Portfolio-Templates/actions/workflows/portfolio-pages.yml/badge.svg?branch=main)](https://github.com/HorizonMirza/TAPID-Portfolio-Templates/actions/workflows/portfolio-pages.yml)
 
 ## Portfolio Templates
 
